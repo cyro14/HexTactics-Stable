@@ -2245,41 +2245,19 @@ class Renderer {
     }
 
     startAmbientLoop() {
-        if (this._ambientRaf) return;
+        // EFEITOS AMBIENTES DESATIVADOS — raios de sol, pássaros, ventos,
+        // vagalumes, brasas, trovões, neve e atmosferas de região serão
+        // refeitos de outra forma no futuro. O método permanece para
+        // compatibilidade: encerra qualquer loop ativo e limpa o overlay.
+        if (this._ambientRaf) {
+            cancelAnimationFrame(this._ambientRaf);
+            this._ambientRaf = null;
+        }
         const ambCv = document.getElementById('ambientCanvas');
-        if (!ambCv) return;
-        // sincroniza com o canvas do jogo
-        const syncSize = () => {
-            if (ambCv.width !== this.canvas.width) ambCv.width = this.canvas.width;
-            if (ambCv.height !== this.canvas.height) ambCv.height = this.canvas.height;
-        };
-        syncSize();
-        const actx = ambCv.getContext('2d');
-        const self = this;
-        let last = 0;
-        const FRAME_MS = 33; // ~30fps
-
-        const loop = (ts) => {
-            // Se a batalha está oculta (menus, testes headless), PAUSA o rAF
-            // e só agenda a retomada com setTimeout (não bloqueia o budget
-            // do Chrome headless --virtual-time-budget)
-            const gc = document.getElementById('game-container');
-            if (!gc || gc.classList.contains('hidden')) {
-                self._ambientRaf = null;
-                setTimeout(() => {
-                    if (!self._ambientRaf) self._ambientRaf = requestAnimationFrame(loop);
-                }, 500);
-                return;
-            }
-            self._ambientRaf = requestAnimationFrame(loop);
-            if (ts - last < FRAME_MS) return;
-            last = ts;
-            syncSize();
+        if (ambCv) {
+            const actx = ambCv.getContext('2d');
             actx.clearRect(0, 0, ambCv.width, ambCv.height);
-            self.drawAmbientOnCtx(actx, self.getTODPhase());
-            self.drawRegionAmbient(actx);
-        };
-        self._ambientRaf = requestAnimationFrame(loop);
+        }
     }
 
     drawAmbientOnCtx(ctx, phase) {
@@ -3530,37 +3508,8 @@ class Renderer {
             }
             ctx.restore(); // Fim da máscara do hexágono
 
-            // ==========================================
-            // 2. EFEITO DE ESPUMA DA ÁGUA (Transição Suave)
-            // ==========================================
-            let isWater = hex.terrain.id === 'WATER' || hex.terrain.id === 'SEA' || hex.terrain.id === 'REEF' || hex.terrain.id === 'SWAMP';
-
-            if (isWater) {
-                ctx.lineWidth = 4;
-                ctx.lineCap = "round";
-                // Pântano ganha espuma verde lodo; o resto ganha espuma branca
-                ctx.strokeStyle = hex.terrain.id === 'SWAMP' ? "rgba(100, 150, 70, 0.4)" : "rgba(255, 255, 255, 0.4)"; 
-
-                let neighbors = Hex.getNeighbors(hex.q, hex.r);
-                
-                neighbors.forEach((n, i) => {
-                    let neighborHex = this.game.map.get(`${n.q},${n.r}`);
-                    
-                    // Se o vizinho for terra, desenha a borda suave
-                    if (neighborHex && neighborHex.terrain.id !== 'WATER' && neighborHex.terrain.id !== 'SEA' && neighborHex.terrain.id !== 'REEF' && neighborHex.terrain.id !== 'SWAMP') {
-                        
-                        ctx.beginPath();
-                        const a1 = (Math.PI / 180) * (60 * i - 30);
-                        const a2 = (Math.PI / 180) * (60 * (i + 1) - 30);
-                        
-                        // Desenha a linha na aresta exata de encontro
-                        ctx.moveTo(p.x + (this.hexSize - 1) * Math.cos(a1), p.y + (this.hexSize - 1) * Math.sin(a1));
-                        ctx.lineTo(p.x + (this.hexSize - 1) * Math.cos(a2), p.y + (this.hexSize - 1) * Math.sin(a2));
-                        
-                        ctx.stroke();
-                    }
-                });
-            } // Finaliza a máscara
+            // (Espuma da água removida: a arte aquarelada já traz as
+            // transições pintadas; o traço por aresta custava caro por frame)
 
             // 2. DESENHA A BORDA E OS EFEITOS (Fora da máscara)
             this.hexPath(ctx, p.x, p.y, this.hexSize - 0.5);
@@ -4396,12 +4345,9 @@ class Renderer {
         }
 
         // ==========================================
-        // PÓS-PROCESSAMENTO: ILUMINAÇÃO GLOBAL DO MAPA
-        // (1) Luz ambiente quente no centro — "sol" de cima, unidades e
-        //     tiles centrais ganham vida; (2) vinheta SUAVE nas bordas
-        //     para foco cinematográfico. Tudo em UM canvas cacheado:
-        //     recriado só no resize, custo ~zero por frame. A UI em DOM
-        //     fica acima e não é afetada.
+        // PÓS-PROCESSAMENTO: VINHETA SUAVE (cacheada — só realoca no resize;
+        // custo ~zero por frame). O halo de "sol" foi removido junto com os
+        // demais efeitos de pós-processamento do ambiente.
         // ==========================================
         if (!this._vignette || this._vignette.width !== this.canvas.width || this._vignette.height !== this.canvas.height) {
             const v = document.createElement('canvas');
@@ -4410,15 +4356,7 @@ class Renderer {
             const vctx = v.getContext('2d');
             const cx = v.width / 2;
             const cy = v.height * 0.42;
-            // (1) luz ambiente: halo quente translúcido no miolo do mapa
-            const lightR = Math.max(v.width, v.height) * 0.62;
-            const light = vctx.createRadialGradient(cx, cy, 0, cx, cy, lightR);
-            light.addColorStop(0, 'rgba(255, 243, 214, 0.07)');
-            light.addColorStop(0.55, 'rgba(255, 240, 200, 0.03)');
-            light.addColorStop(1, 'rgba(255, 240, 200, 0)');
-            vctx.fillStyle = light;
-            vctx.fillRect(0, 0, v.width, v.height);
-            // (2) vinheta suave: escurece apenas o que está longe da ação
+            // vinheta suave: escurece apenas o que está longe da ação
             const inner = Math.min(v.width, v.height) * 0.58;
             const outer = Math.max(v.width, v.height) * 0.82;
             const grad = vctx.createRadialGradient(cx, cy, inner, cx, cy, outer);

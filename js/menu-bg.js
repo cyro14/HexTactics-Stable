@@ -142,7 +142,9 @@
     }
 
     // ---- Camadas do desenho ----
-    function drawSky() {
+    // Céu + lua são ESTÁTICOS: vão para a camada cacheada. As estrelas
+    // piscam, então ficam no desenho por frame.
+    function drawSkyBase() {
         const g = ctx.createLinearGradient(0, 0, 0, H);
         g.addColorStop(0, '#070a1c');
         g.addColorStop(0.42, '#141033');
@@ -151,17 +153,6 @@
         g.addColorStop(1, '#180f22');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
-
-        // Estrelas
-        for (const s of stars) {
-            const tw = 0.5 + 0.5 * Math.sin(time * s.sp + s.tw);
-            ctx.globalAlpha = 0.25 + 0.6 * tw;
-            ctx.fillStyle = '#e8e4ff';
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r * (0.7 + 0.4 * tw), 0, Math.PI * 2);
-            ctx.fill();
-        }
-        ctx.globalAlpha = 1;
 
         // Lua
         const mx = W * 0.80, my = H * 0.20, mr = Math.min(W, H) * 0.055;
@@ -177,6 +168,18 @@
         ctx.beginPath(); ctx.arc(mx - mr * 0.3, my - mr * 0.2, mr * 0.16, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(mx + mr * 0.25, my + mr * 0.3, mr * 0.11, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(mx + mr * 0.1, my - mr * 0.45, mr * 0.08, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawStars() {
+        for (const s of stars) {
+            const tw = 0.5 + 0.5 * Math.sin(time * s.sp + s.tw);
+            ctx.globalAlpha = 0.25 + 0.6 * tw;
+            ctx.fillStyle = '#e8e4ff';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * (0.7 + 0.4 * tw), 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
     }
 
     function drawMountains() {
@@ -274,8 +277,8 @@
         }
     }
 
-    function drawForeground() {
-        // terreno em primeiro plano
+    function drawForegroundBase() {
+        // terreno em primeiro plano (estático — camada cacheada)
         const baseY = H * 0.86;
         ctx.fillStyle = '#05060c';
         ctx.beginPath();
@@ -290,7 +293,7 @@
         ctx.closePath();
         ctx.fill();
 
-        // linhas de hex mágicas (ley lines) sobre o terreno
+        // linhas de hex mágicas (ley lines) sobre o terreno (estáticas)
         const r = Math.min(W, H) * 0.07;
         const rot = Math.PI / 6;
         ctx.save();
@@ -309,7 +312,17 @@
                 ctx.stroke();
             }
         }
-        // nós brilhantes (runas pulsantes)
+        ctx.restore();
+    }
+
+    function drawRunes() {
+        // nós brilhantes (runas pulsantes) — dinâmico, mesmo recorte de antes
+        const baseY = H * 0.86;
+        const r = Math.min(W, H) * 0.07;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, baseY - r, W, H - baseY + r);
+        ctx.clip();
         for (let i = 0; i < 5; i++) {
             const nx = W * (0.12 + 0.19 * i) + Math.sin(i * 7) * 10;
             const ny = baseY + H * 0.06 + (i % 2) * H * 0.04;
@@ -346,27 +359,57 @@
         ctx.fillRect(0, 0, W, H);
     }
 
+    // ==========================================
+    // CACHE DE CAMADAS ESTÁTICAS — o céu, a lua, as montanhas, o terreno,
+    // as ley lines e a vinheta não mudam entre frames: são pintados UMA vez
+    // por canvas (e no resize) em canvases offscreen. Por frame restam só
+    // estrelas, ilhas, névoa, runas e brasas. Cap de ~30fps: a cena é lenta.
+    // ==========================================
+    function buildStatic(e) {
+        const cw = e.canvas.width, ch = e.canvas.height;
+        if (e._staticCv && e._staticCv.width === cw && e._staticCv.height === ch) return;
+        if (!e._staticCv) {
+            e._staticCv = document.createElement('canvas');
+            e._vigCv = document.createElement('canvas');
+        }
+        e._staticCv.width = cw; e._staticCv.height = ch;
+        e._vigCv.width = cw; e._vigCv.height = ch;
+        const prev = ctx;
+        ctx = e._staticCv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawSkyBase();
+        drawMountains();
+        drawForegroundBase();
+        ctx = e._vigCv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawVignette();
+        ctx = prev;
+    }
+
+    const FRAME_MS = 33; // ~30fps — cena de movimento lento; corta metade do custo
+    let lastDraw = 0;
+
     function frame(ts) {
         requestAnimationFrame(frame);
         if (lastTs === null) lastTs = ts;
         const dt = Math.min((ts - lastTs) / 1000, 0.05);
         lastTs = ts;
         time += dt;
+        if (ts - lastDraw < FRAME_MS) return;
+        lastDraw = ts;
 
         for (const e of entries) {
             if (e.owner.classList.contains('hidden')) continue;
-            const cw = e.canvas.clientWidth || W;
-            const ch = e.canvas.clientHeight || H;
+            buildStatic(e);
             ctx = e.ctx;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            drawSky();
-            drawMountains();
+            ctx.drawImage(e._staticCv, 0, 0, W, H);
+            drawStars();
             drawIslands();
             drawFog();
-            drawForeground();
+            drawRunes();
             drawEmbers(dt);
-            drawVignette();
-            void cw; void ch;
+            ctx.drawImage(e._vigCv, 0, 0, W, H);
         }
     }
 
