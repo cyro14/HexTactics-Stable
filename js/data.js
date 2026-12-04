@@ -425,10 +425,10 @@ const LEADER_GRIMOIRE_TAGS = {
 
 const LEADERS = [
     { id: 'mage', name: 'Arquimago', loreFaction: 'ORDEM', emoji: '🧙🏻‍♂️', hp: 60, atk: 12, mp: 4, range: 2, limit: 3, knownSpells: ['sl_arcane_dart'], desc: 'Consegue utilizar duas magias por turno.', tags: ['MYSTIC'], sprite: 'img/sprites/Novos 8bits/leaders/archemage.png' },
-    { id: 'orc', name: 'Chefe Orc', loreFaction: 'PRIMORDIAL', emoji: '👹', hp: 80, atk: 15, mp: 5, range: 1, limit: 6, abilities: ['leadership'], knownSpells: ['sl_savage_cry'], desc: 'Líder de Horda (+10% ATK por aliado).', tags: ['PRIMAL'], sprite: 'img/sprites/Novos 8bits/leaders/orc.png' },
-    { id: 'necro', name: 'Necromante', loreFaction: 'SOMBRAS', emoji: '💀', hp: 60, atk: 12, mp: 4, range: 2, limit: 6, knownSpells: ['sl_dark_touch'], desc: 'Exército Morto (Domina como Umbral ao matar).', tags: ['UMBRAL'], sprite: 'img/sprites/Novos 8bits/leaders/necromante.png' },
+    { id: 'orc', name: 'Chefe Orc', loreFaction: 'PRIMORDIAL', emoji: '👹', hp: 80, atk: 15, mp: 5, range: 1, limit: 6, abilities: ['leadership'], knownSpells: ['sl_savage_cry'], desc: 'Líder de Horda (+10% ATK por aliado).', tags: ['PRIMAL'], sprite: 'img/sprites/Novos 8bits/leaders/orc.png' , evolutionLevel: 2},
+    { id: 'necro', name: 'Necromante', loreFaction: 'SOMBRAS', emoji: '💀', hp: 60, atk: 12, mp: 4, range: 2, limit: 6, knownSpells: ['sl_dark_touch'], desc: 'Exército Morto (Domina como Umbral ao matar).', tags: ['UMBRAL'], sprite: 'img/sprites/Novos 8bits/leaders/necromante.png' , evolutionLevel: 2},
     { id: 'paladin', name: 'Paladina', loreFaction: 'ORDEM', emoji: '🛡️', hp: 85, atk: 10, mp: 4, range: 1, limit: 3, abilities: ['leadership'], knownSpells: ['sl_heal'], desc: 'Unidades compradas ganham a tag Celestial. Aliados até 2 hexes curam 2 HP por turno.', tags: ['CELESTIAL', 'CARAPACE'], sprite: 'img/lideres/templar.png' },
-    { id: 'ranger', name: 'Arqueira', loreFaction: 'SILVESTRE', emoji: '🏹', hp: 65, atk: 14, mp: 5, range: 3, limit: 3, abilities: ['camouflage'], knownSpells: ['sl_gust'], desc: 'Alcance longo e Doma feras Silvestres facilmente. Silvestres adjacentes a ela recebem +1 de Alcance.', tags: ['SILVESTRE', 'STALKER'], fav: ['FOREST'], sprite: 'img/sprites/Novos 8bits/leaders/darkelf-archer.png' },
+    { id: 'ranger', name: 'Arqueira', loreFaction: 'SILVESTRE', emoji: '🏹', hp: 65, atk: 14, mp: 5, range: 3, limit: 3, abilities: ['camouflage'], knownSpells: ['sl_gust'], desc: 'Alcance longo e Doma feras Silvestres facilmente. Silvestres adjacentes a ela recebem +1 de Alcance.', tags: ['SILVESTRE', 'STALKER'], fav: ['FOREST'], sprite: 'img/sprites/Novos Aquarela/forestelf-archer.png' },
     { id: 'pyro', name: 'Piromante', loreFaction: 'FORASTEIROS', emoji: '🔥', hp: 55, atk: 16, mp: 4, range: 2, limit: 3, knownSpells: ['sl_ember'], desc: 'Feras compradas e domadas vêm com queimadura e ganham a tag Ígnea.', tags: ['FIRE'], abilities: ['burn'], sprite: 'img/sprites/Novos 8bits/leaders/feiticeira-fogo.png' },
     { id: 'admiral', name: 'Almirante', loreFaction: 'ABISSAL', emoji: '🏴‍☠️', hp: 65, atk: 13, mp: 5, range: 1, limit: 3, knownSpells: ['sl_tidal'], desc: 'Custo de movimento na Água é livre (1). Encontra e doma mais feras Abissais.', tags: ['ABYSSAL'], fav: ['WATER'], sprite: 'img/sprites/Novos 8bits/units/tritao.png' },
     { id: 'vampire', name: 'Lord Vampiro', loreFaction: 'SOMBRAS', emoji: '🧛🏻‍♂️', hp: 65, atk: 16, mp: 6, range: 1, limit: 5, knownSpells: ['sl_mordida_vamp'], desc: 'Roubo de vida. Doma feras abatidas transformando em Rastreadores. Fome se não atacar.', tags: ['UMBRAL', 'STALKER'], abilities: ['lifesteal'], sprite: 'img/sprites/Novos 8bits/leaders/vampire.png' },
@@ -441,30 +441,30 @@ const LEADERS = [
     { id: 'L_TROLL', name: 'Troll', loreFaction: 'SILVESTRE', emoji: '🧌', hp: 130, maxHp: 130, mp: 3, maxMp: 3, atk: 14, range: 1, limit: 3, tags: ['PRIMAL', 'SILVESTRE'], fav: ['MOUNTAIN', 'FOREST'], desc: 'O Tanque Absoluto. Recupera 15% do HP se passar o turno sem atacar em Montanhas/Florestas.', sprite: 'img/sprites/Novos 8bits/boss/mapinguari.png' },
     { id: 'L_SIREN', name: 'Sereia', loreFaction: 'ABISSAL', emoji: '🧜🏻‍♀️', hp: 70, maxHp: 70, mp: 3, maxMp: 3, atk: 10, range: 2, limit: 3, abilities: ['dive'], tags: ['ABYSSAL', 'MYSTIC'], fav: ['WATER'], knownSpells: ['sl_cancao_sereia'], desc: 'Usa a Canção da Sereia para puxar inimigos para perto e atordoá-los.', sprite: 'img/sprites/Novos 8bits/leaders/siren.png' },
     { id: 'L_FAIRY', name: 'Fada', loreFaction: 'SILVESTRE', emoji: '🧚🏻‍♀️', hp: 60, maxHp: 60, mp: 5, maxMp: 5, atk: 10, range: 2, limit: 3, tags: ['MYSTIC', 'SILVESTRE'], fav: ['FOREST'], knownSpells: ['sl_heal'], desc: 'Maga de Suporte. Suas magias curam aliados em área ou concedem turnos extras.', sprite: 'img/sprites/Novos 8bits/leaders/feiticeira-plant.png' },
-    { id: 'L_WITCH', name: 'Bruxa', loreFaction: 'SOMBRAS', emoji: '🧙🏼‍♀️', hp: 65, maxHp: 65, mp: 4, maxMp: 4, atk: 12, range: 2, limit: 3, tags: ['VENOM', 'UMBRAL'], fav: ['FOREST'], knownSpells: ['sl_venom_spit'], desc: 'Alquimista. Pode sacrificar um aliado com a magia Caldeirão para curar toda a equipe massivamente.', sprite: 'img/sprites/Novos 8bits/leaders/witch.png' },
-    { id: 'L_BARBARIAN', name: 'Rei Bárbaro', loreFaction: 'ORDEM', emoji: '🤴', hp: 80, maxHp: 80, mp: 4, maxMp: 4, atk: 12, limit: 3, range: 1, tags: ['PRIMAL', 'ICE'], fav: ['SNOW'], desc: 'Fúria Imortal: Quanto mais HP perder, mais forte ele fica.', sprite: 'img/sprites/Novos 8bits/leaders/human-king-dia.png' },
-    { id: 'L_TREX', name: 'T-Rex', loreFaction: 'PRIMORDIAL', scale: 2, emoji: '🦖', hp: 150, maxHp: 150, mp: 3, maxMp: 2, atk: 25, range: 1, limit: 3, tags: ['PRIMAL', 'ROCK', 'STALKER'], fav: ['DIRT'], desc: 'Kaiju. Bate em todos à frente. A cada passo, esmaga florestas e vilas, tornando-as planícies.', sprite: 'img/sprites/Novos 8bits/leaders/Rock-rex.png' },
+    { id: 'L_WITCH', name: 'Bruxa', loreFaction: 'SOMBRAS', emoji: '🧙🏼‍♀️', hp: 65, maxHp: 65, mp: 4, maxMp: 4, atk: 12, range: 2, limit: 3, tags: ['VENOM', 'UMBRAL'], fav: ['FOREST'], knownSpells: ['sl_venom_spit'], desc: 'Alquimista. Pode sacrificar um aliado com a magia Caldeirão para curar toda a equipe massivamente.', sprite: 'img/sprites/Novos 8bits/leaders/witch.png' , evolutionLevel: 2},
+    { id: 'L_BARBARIAN', name: 'Rei Bárbaro', loreFaction: 'ORDEM', emoji: '🤴', hp: 80, maxHp: 80, mp: 4, maxMp: 4, atk: 12, limit: 3, range: 1, tags: ['PRIMAL', 'ICE'], fav: ['SNOW'], desc: 'Fúria Imortal: Quanto mais HP perder, mais forte ele fica.', sprite: 'img/sprites/Novos Aquarela/strangeking-day.png' },
+    { id: 'L_TREX', name: 'T-Rex', loreFaction: 'PRIMORDIAL', scale: 2, emoji: '🦖', hp: 150, maxHp: 150, mp: 3, maxMp: 2, atk: 25, range: 1, limit: 3, tags: ['PRIMAL', 'ROCK', 'STALKER'], fav: ['DIRT'], desc: 'Kaiju. Bate em todos à frente. A cada passo, esmaga florestas e vilas, tornando-as planícies.', sprite: 'img/sprites/Novos Aquarela/rockrex.png' },
     { id: 'L_ICE_QUEEN', name: 'Rainha do Gelo', loreFaction: 'ORDEM', emoji: '👸🏼', hp: 75, maxHp: 75, mp: 3, maxMp: 3, atk: 12, limit: 3, range: 2, tags: ['ICE'], fav: ['SNOW'], filter: 'hue-rotate(180deg)', abilities: ['frost_armor', 'freeze'], knownSpells: ['sl_ice_shard'], desc: 'Magia glacial. Inimigos que a atacam corpo-a-corpo sofrem Congelamento (Chilled) instantâneo.', sprite: 'img/sprites/Novos 8bits/leaders/yuki.png' },
-    { id: 'L_HARPY', name: 'Matriarca Harpia', loreFaction: 'PRIMORDIAL', emoji: '🦅', hp: 65, maxHp: 65, mp: 5, maxMp: 5, atk: 14, limit: 3, range: 1, tags: ['WING', 'PRIMAL'], fav: ['MOUNTAIN'], filter: 'saturate(150%)', abilities: ['flying', 'dodge'], desc: 'Senhora dos ventos. Ignora custos de terreno pesado (sempre move por 1 MP) e possui esquiva natural alta.', sprite: 'img/sprites/Novos 8bits/leaders/harpia.png' },
+    { id: 'L_HARPY', name: 'Matriarca Harpia', loreFaction: 'PRIMORDIAL', emoji: '🦅', hp: 65, maxHp: 65, mp: 5, maxMp: 5, atk: 14, limit: 3, range: 1, tags: ['WING', 'PRIMAL'], fav: ['MOUNTAIN'], filter: 'saturate(150%)', abilities: ['flying', 'dodge'], desc: 'Senhora dos ventos. Ignora custos de terreno pesado (sempre move por 1 MP) e possui esquiva natural alta.', sprite: 'img/sprites/Novos 8bits/leaders/harpia.png' , evolutionLevel: 2},
     { id: 'shaman', name: 'Xamã da Tempestade', loreFaction: 'TEMPESTADE', scale: 1.4, emoji: '🧙‍♂️', desc: 'Mestre dos raios. Seus feitiços ricocheteiam e causam caos nas fileiras inimigas.', limit: 3, hp: 75, mp: 4, atk: 12, range: 2, limit: 6, tags: ['ELECTRIC', 'MYSTIC'], fav: ['MOUNTAIN'], filter: 'hue-rotate(45deg) saturate(200%)', knownSpells: ['sl_furia_tempestade'], sprite: 'img/sprites/Novos 8bits/leaders/feiticeira-tempestade.png' },
     { id: 'ld_dragao_galatico', name: 'Dragão Galático', loreFaction: 'FORASTEIROS', emoji: '🌌', maxHp: 180, hp: 180, mp: 5, maxMp: 5, atk: 45, range: 1, limit: 3, scale: 1.5, fav: 'MOUNTAIN', tags: ['CELESTIAL', 'FIRE'], abilities: ['flying'], sprite: 'img/sprites/Novos 8bits/boss/light-dragon.png', desc: 'Uma entidade cósmica. Sobrevoa os perigos e incendeia o campo.', },
-    { id: 'ld_gargula', name: 'Gárgula Anciã', loreFaction: 'PRIMORDIAL', emoji: '🗿', maxHp: 200, hp: 200, mp: 3, maxMp: 3, atk: 35, range: 1, limit: 3, fav: 'MOUNTAIN', tags: ['ROCK', 'WING'], abilities: ['flying', 'counter'], desc: 'Estátua viva de altíssima defesa. Voa e pune quem a ataca de perto.', sprite: 'img/sprites/Novos 8bits/leaders/gargula.png' },
+    { id: 'ld_gargula', name: 'Gárgula Anciã', loreFaction: 'PRIMORDIAL', emoji: '🗿', maxHp: 200, hp: 200, mp: 3, maxMp: 3, atk: 35, range: 1, limit: 3, fav: 'MOUNTAIN', tags: ['ROCK', 'WING'], abilities: ['flying', 'counter'], desc: 'Estátua viva de altíssima defesa. Voa e pune quem a ataca de perto.', sprite: 'img/sprites/Novos 8bits/leaders/gargula.png' , evolutionLevel: 2},
     { id: 'ld_golem_gelo', name: 'Golem de Gelo', loreFaction: 'ORDEM', emoji: '🧊', maxHp: 250, hp: 250, mp: 3, maxMp: 3, atk: 30, range: 1, limit: 3, fav: 'SNOW', tags: ['ROCK', 'ICE'], abilities: [], desc: 'Um colosso glacial. Caminha devagar, mas congela os mares.', sprite: 'img/sprites/Novos 8bits/boss/ice-golem.png' },
     { id: 'ld_porco_eletrico', name: 'Porco-Espinho Elétrico', loreFaction: 'TEMPESTADE', emoji: '🦔', maxHp: 140, hp: 140, mp: 7, maxMp: 7, atk: 25, range: 1, limit: 3, tags: ['CARAPACE', 'ELECTRIC'], abilities: ['counter', 'eletric'], desc: 'Agulhas carregadas. Eletrocuta a água para criar armadilhas pelo mapa.', sprite: 'img/sprites/Novos 8bits/units/eletric-hedgehog.png' },
     { id: 'ld_escaravelho', name: 'Escaravelho das Pragas', loreFaction: 'DESERTO', emoji: '🪲', maxHp: 160, hp: 160, mp: 4, maxMp: 4, atk: 35, range: 1, limit: 3, scale: 1.2, tags: ['SAND', 'VENOM'], abilities: ['poison'], fav: 'DESERT', sprite: 'img/sprites/Novos 8bits/units/scorpion.png', desc: 'Emerge das areias espalhando toxinas mortais pelo campo.', },
-    { id: 'ld_doutor_praga', name: 'Doutor da Praga', loreFaction: 'SOMBRAS', emoji: '🐦‍⬛', maxHp: 130, hp: 130, mp: 4, maxMp: 4, atk: 20, range: 2, limit: 3, tags: ['VENOM'], abilities: ['poison'], sprite: 'img/sprites/Novos 8bits/leaders/plague-doctor.png', desc: 'Mestre alquimista. Todas as feras aliadas compradas se tornam Venenosas.', knownSpells: ['sl_miasma_curativo'] },
+    { id: 'ld_doutor_praga', name: 'Doutor da Praga', loreFaction: 'SOMBRAS', emoji: '🐦‍⬛', maxHp: 130, hp: 130, mp: 4, maxMp: 4, atk: 20, range: 2, limit: 3, tags: ['VENOM'], abilities: ['poison'], sprite: 'img/sprites/Novos 8bits/leaders/plague-doctor.png', desc: 'Mestre alquimista. Todas as feras aliadas compradas se tornam Venenosas.', knownSpells: ['sl_miasma_curativo'] , evolutionLevel: 2},
     { id: 'ld_orixa', name: 'Orixá', loreFaction: 'DESERTO', emoji: '🔮', maxHp: 75, hp: 75, mp: 5, maxMp: 5, atk: 13, range: 2, limit: 3, tags: ['MYSTIC', 'SAND'], fav: ['DESERT'], abilities: ['crystal_skin'], knownSpells: ['sl_arcane_dart'], sprite: 'img/boss/fenghuang.png', desc: 'Guardião das areias sagradas. Pele de Cristal o protege das intempéries do deserto.' },
     { id: 'ld_valquiria', name: 'Valquíria Gélida', loreFaction: 'ORDEM', emoji: '❄️', maxHp: 85, hp: 85, mp: 5, maxMp: 5, atk: 15, range: 1, limit: 3, tags: ['ICE', 'WING'], fav: ['SNOW'], abilities: ['flying', 'frost_armor'], knownSpells: ['sl_ice_shard'], sprite: 'img/sprites/Novos 8bits/leaders/yuki-2.png', desc: 'Enviada dos céus do norte. Voa sobre o campo e congela quem ousa atacá-la.' },
     { id: 'ld_cthullu', name: 'Cthullu', loreFaction: 'ABISSAL', emoji: '🐙', maxHp: 110, hp: 110, mp: 4, maxMp: 4, atk: 18, range: 2, limit: 3, tags: ['ABYSSAL', 'UMBRAL'], fav: ['WATER'], abilities: ['bind', 'dive'], knownSpells: ['sl_tidal'], sprite: 'img/sprites/Novos 8bits/leaders/cthulhu.png', desc: 'O horror antigo desperta. Amarra os inimigos com tentáculos e se esconde nas profundezas.' },
-    {"id": "ld_arcanjo", "name": "Arcanjo Celestial", "loreFaction": "ORDEM", "emoji": "👼", "hp": 75, "atk": 16, "mp": 5, "range": 2, "limit": 3, "abilities": ["flying", "electric"], "tags": ["CELESTIAL", "ELECTRIC"], "sprite": "img/sprites/Novos 8bits/leaders/angel.png", "desc": "Guerreiro sagrado dos céus. Voa sobre os perigos e alveja inimigos com raios sagrados."},
-    {"id": "ld_darkelf_prince", "name": "Príncipe Elfo Sombrio", "loreFaction": "SOMBRAS", "emoji": "🧝", "hp": 70, "atk": 17, "mp": 5, "range": 1, "limit": 4, "abilities": ["swift", "dodge"], "tags": ["UMBRAL", "STALKER"], "sprite": "img/sprites/Novos 8bits/leaders/darkelf-prince.png", "desc": "Nobre das sombras. Golpes ágeis que impedem o contra-ataque adversário."},
+    {"id": "ld_arcanjo", "name": "Arcanjo Celestial", "loreFaction": "ORDEM", "emoji": "👼", "hp": 75, "atk": 16, "mp": 5, "range": 2, "limit": 3, "abilities": ["flying", "electric"], "tags": ["CELESTIAL", "ELECTRIC"], "sprite": "img/sprites/Novos Aquarela/archangel.png", "desc": "Guerreiro sagrado dos céus. Voa sobre os perigos e alveja inimigos com raios sagrados."},
+    {"id": "ld_darkelf_prince", "name": "Príncipe Elfo Sombrio", "loreFaction": "SOMBRAS", "emoji": "🧝", "hp": 70, "atk": 17, "mp": 5, "range": 1, "limit": 4, "abilities": ["swift", "dodge"], "tags": ["UMBRAL", "STALKER"], "sprite": "img/sprites/Novos Aquarela/prince-darkelf.png", "desc": "Nobre das sombras. Golpes ágeis que impedem o contra-ataque adversário."},
     {"id": "ld_death_mage", "name": "Mago da Morte", "loreFaction": "SOMBRAS", "emoji": "💀", "hp": 60, "atk": 15, "mp": 4, "range": 2, "limit": 4, "abilities": ["lifesteal"], "tags": ["UMBRAL", "MYSTIC"], "sprite": "img/sprites/Novos 8bits/leaders/death-mage.png", "desc": "Conjurador das trevas que absorve a essência vital dos oponentes atingidos."},
-    {"id": "ld_ghost_warrior", "name": "Guerreiro Fantasma", "loreFaction": "SOMBRAS", "emoji": "👻", "hp": 85, "atk": 14, "mp": 4, "range": 1, "limit": 4, "abilities": ["dodge", "counter"], "tags": ["UMBRAL", "ROCK"], "sprite": "img/sprites/Novos 8bits/leaders/ghost-warrior.png", "desc": "Espírito guerreiro incorpóreo de alta esquiva e contra-ataques ferozes."},
-    {"id": "ld_hunter", "name": "Caçador Feroz", "loreFaction": "SILVESTRE", "emoji": "🏹", "hp": 68, "atk": 16, "mp": 5, "range": 2, "limit": 4, "abilities": ["hit_run", "swift"], "tags": ["SILVESTRE", "STALKER"], "sprite": "img/sprites/Novos 8bits/leaders/hunter.png", "desc": "Rastreador implacável que golpeia e reposiciona imediatamente no campo."},
+    {"id": "ld_ghost_warrior", "name": "Guerreiro Fantasma", "loreFaction": "SOMBRAS", "emoji": "👻", "hp": 85, "atk": 14, "mp": 4, "range": 1, "limit": 4, "abilities": ["dodge", "counter"], "tags": ["UMBRAL", "ROCK"], "sprite": "img/sprites/Novos Aquarela/frostghost-warrior.png", "desc": "Espírito guerreiro incorpóreo de alta esquiva e contra-ataques ferozes."},
+    {"id": "ld_hunter", "name": "Caçador Feroz", "loreFaction": "SILVESTRE", "emoji": "🏹", "hp": 68, "atk": 16, "mp": 5, "range": 2, "limit": 4, "abilities": ["hit_run", "swift"], "tags": ["SILVESTRE", "STALKER"], "sprite": "img/sprites/Novos Aquarela/hunter.png", "desc": "Rastreador implacável que golpeia e reposiciona imediatamente no campo."},
     {"id": "ld_medusa", "name": "Medusa Górgona", "loreFaction": "DESERTO", "emoji": "🐍", "hp": 75, "atk": 14, "mp": 4, "range": 2, "limit": 3, "abilities": ["poison", "bind"], "tags": ["VENOM", "SAND"], "sprite": "img/sprites/Novos 8bits/leaders/medusa.png", "desc": "Olhar petrificante que prende e envenena adversários à distância."},
     {"id": "ld_succubus", "name": "Súcubo Voraz", "loreFaction": "SOMBRAS", "emoji": "😈", "hp": 70, "atk": 16, "mp": 5, "range": 1, "limit": 4, "abilities": ["lifesteal", "dodge"], "tags": ["UMBRAL", "MYSTIC"], "sprite": "img/sprites/Novos 8bits/leaders/succubus.png", "desc": "Sedutora das trevas que recupera vigor massivo ao causar dano corpo-a-corpo."},
     {"id": "ld_feiticeira", "name": "Feiticeira Elemental", "loreFaction": "ORDEM", "emoji": "🔮", "hp": 65, "atk": 15, "mp": 5, "range": 2, "limit": 3, "abilities": ["crystal_skin"], "tags": ["MYSTIC", "CELESTIAL"], "sprite": "img/sprites/Novos 8bits/leaders/feiticeira.png", "desc": "Mestra dos elementos dotada de Pele de Cristal protetora contra condições nocivas."},
-    {"id": "ld_forest_elf", "name": "Elfo da Floresta", "loreFaction": "SILVESTRE", "emoji": "🧝‍♂️", "hp": 70, "atk": 15, "mp": 5, "range": 2, "limit": 3, "abilities": ["camouflage", "swift"], "tags": ["SILVESTRE", "WING"], "sprite": "img/sprites/Novos 8bits/leaders/forest-elf.png", "desc": "Guardião dos bosques antigos que se oculta na folhagem para emboscar intrusos."},
+    {"id": "ld_forest_elf", "name": "Elfo da Floresta", "loreFaction": "SILVESTRE", "emoji": "🧝‍♂️", "hp": 70, "atk": 15, "mp": 5, "range": 2, "limit": 3, "abilities": ["camouflage", "swift"], "tags": ["SILVESTRE", "WING"], "sprite": "img/sprites/Novos Aquarela/forestelf-archer.png", "desc": "Guardião dos bosques antigos que se oculta na folhagem para emboscar intrusos."},
     {"id": "ld_templar", "name": "Cavaleiro Templário", "loreFaction": "ORDEM", "emoji": "⚔️", "hp": 90, "atk": 14, "mp": 4, "range": 1, "limit": 3, "abilities": ["leadership", "carapace"], "tags": ["CELESTIAL", "CARAPACE"], "sprite": "img/sprites/Novos 8bits/leaders/templar-3.png", "desc": "Paladino de armadura sagrada que reflete dano e fortalece seus companheiros."},
     {"id": "ld_rei_estranho", "name": "Rei Estranho", "loreFaction": "FORASTEIROS", "emoji": "👑", "hp": 85, "maxHp": 85, "mp": 4, "maxMp": 4, "atk": 14, "range": 1, "limit": 3, "abilities": ["lifesteal"], "tags": ["UMBRAL", "MYSTIC"], "fav": ["ASHES"], "sprite": "img/lideres/strange-king-dia.png", "desc": "Monarca amaldiçoado: sua forma muda conforme a hora do dia — humano ao sol, ogre à noite."}
 ];
@@ -761,20 +761,20 @@ const UNIT_EVO_SPRITES = {
         "3": "img/sprites/Novos 8bits/boss/dark-dragon-3.png"
     },
     "Chefe Orc": {
-        "1": "img/sprites/Novos 8bits/leaders/orc.png",
+        "1": "img/sprites/Novos Aquarela/orclord.png",
         "2": "img/sprites/Novos 8bits/leaders/orc-2.png"
     },
     "Necromante": {
-        "1": "img/sprites/Novos 8bits/leaders/necromante.png",
-        "2": "img/sprites/Novos 8bits/leaders/necromante-2.png"
+        "1": "img/sprites/Novos Aquarela/necromante.png",
+        "2": "img/sprites/Novos Aquarela/necromante-2.png"
     },
     "Arqueira": {
-        "1": "img/sprites/Novos 8bits/leaders/darkelf-archer.png",
-        "2": "img/sprites/Novos 8bits/leaders/darkelf-archer-2.png"
+        "1": "img/sprites/Novos Aquarela/forestelf-archer.png",
+        "2": "img/sprites/Novos Aquarela/forestelf-archer-2.png"
     },
     "Bruxa": {
-        "1": "img/sprites/Novos 8bits/leaders/witch.png",
-        "2": "img/sprites/Novos 8bits/leaders/witch-2.png"
+        "1": "img/sprites/Novos Aquarela/witch.png",
+        "2": "img/sprites/Novos Aquarela/witch-2.png"
     },
     "Sereia": {
         "1": "img/sprites/Novos 8bits/leaders/siren.png",
@@ -804,11 +804,11 @@ const UNIT_EVO_SPRITES = {
         "2": "img/sprites/Novos 8bits/leaders/plague-doctor-2.png"
     },
     "Cthullu": {
-        "1": "img/sprites/Novos 8bits/leaders/cthulhu.png"
+        "1": "img/sprites/Novos Aquarela/cthulhu.png"
     },
     "T-Rex": {
-        "1": "img/sprites/Novos 8bits/leaders/Rock-rex.png",
-        "2": "img/sprites/Novos 8bits/leaders/Rock-rex-2.png"
+        "1": "img/sprites/Novos Aquarela/rockrex.png",
+        "2": "img/sprites/Novos Aquarela/rockrex-2.png"
     },
     "Rainha do Gelo": {
         "1": "img/sprites/Novos 8bits/leaders/yuki.png",
@@ -816,16 +816,16 @@ const UNIT_EVO_SPRITES = {
         "3": "img/sprites/Novos 8bits/leaders/yuki-3.png"
     },
     "Anjo": {
-        "1": "img/sprites/Novos 8bits/leaders/angel.png",
-        "2": "img/sprites/Novos 8bits/leaders/angel-2.png"
+        "1": "img/sprites/Novos Aquarela/archangel.png",
+        "2": "img/sprites/Novos Aquarela/archangel-2.png"
     },
     "Anjo Vingador": {
-        "1": "img/sprites/Novos 8bits/leaders/angel.png",
-        "2": "img/sprites/Novos 8bits/leaders/angel-2.png"
+        "1": "img/sprites/Novos Aquarela/archangel.png",
+        "2": "img/sprites/Novos Aquarela/archangel-2.png"
     },
     "Príncipe Elfo Sombrio": {
-        "1": "img/sprites/Novos 8bits/leaders/darkelf-prince.png",
-        "2": "img/sprites/Novos 8bits/leaders/darkelf-prince-2.png"
+        "1": "img/sprites/Novos Aquarela/prince-darkelf.png",
+        "2": "img/sprites/Novos Aquarela/prince-darkelf-2.png"
     },
     "Mago da Morte": {
         "1": "img/sprites/Novos 8bits/leaders/death-mage.png",
@@ -833,13 +833,13 @@ const UNIT_EVO_SPRITES = {
         "3": "img/sprites/Novos 8bits/leaders/death-mage-3.png"
     },
     "Guerreiro Fantasma": {
-        "1": "img/sprites/Novos 8bits/leaders/ghost-warrior.png",
-        "2": "img/sprites/Novos 8bits/leaders/ghost-warrior-2.png",
-        "3": "img/sprites/Novos 8bits/leaders/ghost-warrior-3.png"
+        "1": "img/sprites/Novos Aquarela/frostghost-warrior.png",
+        "2": "img/sprites/Novos Aquarela/frostghost-warrior-2.png",
+        "3": "img/sprites/Novos Aquarela/frostghost-warrior-3.png"
     },
     "Caçador": {
-        "1": "img/sprites/Novos 8bits/leaders/hunter.png",
-        "2": "img/sprites/Novos 8bits/leaders/hunter-2.png"
+        "1": "img/sprites/Novos Aquarela/hunter.png",
+        "2": "img/sprites/Novos Aquarela/hunter-2.png"
     },
     "Medusa": {
         "1": "img/sprites/Novos 8bits/leaders/medusa.png",
@@ -875,8 +875,8 @@ const UNIT_EVO_SPRITES = {
         "2": "img/sprites/Novos 8bits/boss/skeleton-dragon-2.png"
     },
     "Cervo": {
-        "1": "img/sprites/Novos 8bits/units/cervo.png",
-        "2": "img/units/cervo-2.png"
+        "1": "img/sprites/Novos Aquarela/cervo.png",
+        "2": "img/sprites/Novos Aquarela/cervo-2.png"
     },
     "Cervo da Neve": {
         "1": "img/sprites/Novos 8bits/units/cervo-neve.png",
@@ -1024,31 +1024,31 @@ const EVOS = {
 const BEASTS = {
     LAND: [
         { e: '🐭', name: 'Rato', hp: 20, atk: 5, mp: 5, range: 1, abilities: [], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/giant rat.png', tags: ['STALKER', 'SILVESTRE'], fav: ['PLAINS'] },
-        { e: '🐦', name: 'Pássaro', hp: 30, atk: 9, mp: 5, range: 1, abilities: [], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/crow.png', tags: ['WING', 'SILVESTRE'], fav: ['FOREST'] },
-        { e: '🐦', name: 'Bem-te-vi', hp: 28, atk: 10, mp: 6, range: 2, abilities: ['swift'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/bemtevi.png', tags: ['WING', 'SILVESTRE'], fav: ['FOREST', 'PLAINS'] },
-        { e: '🦅', name: 'Corvo', hp: 32, atk: 11, mp: 5, range: 2, abilities: ['camouflage'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/crow.png', tags: ['UMBRAL', 'WING'], fav: ['FOREST'] },
+        { e: '🐦', name: 'Pássaro', hp: 30, atk: 9, mp: 5, range: 1, abilities: [], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos Aquarela/crow.png', tags: ['WING', 'SILVESTRE'], fav: ['FOREST'] },
+        { e: '🐦', name: 'Bem-te-vi', hp: 28, atk: 10, mp: 6, range: 2, abilities: ['swift'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos Aquarela/bemtevi.png', tags: ['WING', 'SILVESTRE'], fav: ['FOREST', 'PLAINS'] },
+        { e: '🦅', name: 'Corvo', hp: 32, atk: 11, mp: 5, range: 2, abilities: ['camouflage'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos Aquarela/crow.png', tags: ['UMBRAL', 'WING'], fav: ['FOREST'] },
         { e: '🐢', name: 'Tartaruga', hp: 70, atk: 6, mp: 2, range: 1, abilities: [], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/turtle.png', tags: ['PRIMAL', 'ROCK'], fav: ['WATER', 'PLAINS'] },
         { e: '🐇', name: 'Coelho', hp: 25, atk: 4, mp: 6, range: 1, scale: 0.8, abilities: ['swift'], minLevel: 1, filter: 'none', tags: ['SILVESTRE'], fav: ['PLAINS'] },
-        { e: '🐴', name: 'Cavalo', hp: 45, atk: 7, mp: 6, range: 1, abilities: ['hit_run'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/horse.png', tags: ['ROCK'], fav: ['PLAINS'] },
-        { e: '🐴', name: 'Pesadelo', hp: 55, atk: 12, mp: 6, range: 1, abilities: ['hit_run', 'lifesteal'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/nightmare.png', tags: ['UMBRAL', 'STALKER'], fav: ['ASHES', 'PLAINS'] },
-        { e: '🦄', name: 'Unicórnio', hp: 50, atk: 10, mp: 6, range: 1, abilities: ['dodge', 'swift'], minLevel: 3, filter: 'brightness(115%) drop-shadow(0 0 4px #fff)', sprite: 'img/sprites/Novos 8bits/units/unicorn.png', tags: ['CELESTIAL', 'MYSTIC'], fav: ['PLAINS', 'FOREST'] },
-        { e: '🦇', name: 'Morcego', hp: 25, atk: 8, mp: 4, range: 1, abilities: ['lifesteal'], minLevel: 1, filter: 'none', tags: ['WING', 'UMBRAL'], fav: ['FOREST'] },
-        { e: '🐍', name: 'Cobra', hp: 25, atk: 10, mp: 3, range: 1, abilities: ['poison', 'camouflage'], minLevel: 1, filter: 'none', tags: ['VENOM', 'SAND'], fav: ['DESERT'] },
-        { e: '🦂', name: 'Escorpião', hp: 30, atk: 11, mp: 3, range: 1, abilities: ['poison'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/scorpion.png', tags: ['VENOM', 'SAND', 'CARAPACE'], fav: ['DESERT'] },
+        { e: '🐴', name: 'Cavalo', hp: 45, atk: 7, mp: 6, range: 1, abilities: ['hit_run'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos Aquarela/horse.png', tags: ['ROCK'], fav: ['PLAINS'] },
+        { e: '🐴', name: 'Pesadelo', hp: 55, atk: 12, mp: 6, range: 1, abilities: ['hit_run', 'lifesteal'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos Aquarela/horse-2-nightmare.png', tags: ['UMBRAL', 'STALKER'], fav: ['ASHES', 'PLAINS'] },
+        { e: '🦄', name: 'Unicórnio', hp: 50, atk: 10, mp: 6, range: 1, abilities: ['dodge', 'swift'], minLevel: 3, filter: 'brightness(115%) drop-shadow(0 0 4px #fff)', sprite: 'img/sprites/Novos Aquarela/horse-2-unicorn.png', tags: ['CELESTIAL', 'MYSTIC'], fav: ['PLAINS', 'FOREST'] },
+        { e: '🦇', name: 'Morcego', hp: 25, atk: 8, mp: 4, range: 1, abilities: ['lifesteal'], minLevel: 1, filter: 'none', tags: ['WING', 'UMBRAL'], fav: ['FOREST'] , evolutionLevel: 2},
+        { e: '🐍', name: 'Cobra', hp: 25, atk: 10, mp: 3, range: 1, abilities: ['poison', 'camouflage'], minLevel: 1, filter: 'none', tags: ['VENOM', 'SAND'], fav: ['DESERT'] , evolutionLevel: 2},
+        { e: '🦂', name: 'Escorpião', hp: 30, atk: 11, mp: 3, range: 1, abilities: ['poison'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/scorpion.png', tags: ['VENOM', 'SAND', 'CARAPACE'], fav: ['DESERT'] , evolutionLevel: 2},
         { e: '🦂', name: 'Escorpião Ancião', hp: 60, atk: 17, mp: 4, range: 1, abilities: ['poison', 'carapace'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/scorpion-2.png', tags: ['VENOM', 'SAND', 'CARAPACE'], fav: ['DESERT'] },
-        { e: '🐒', name: 'Macaco', hp: 35, atk: 10, mp: 4, range: 1, abilities: ['dodge'], minLevel: 1, filter: 'none', tags: ['SILVESTRE', 'PRIMAL'], fav: ['FOREST'] },
+        { e: '🐒', name: 'Macaco', hp: 35, atk: 10, mp: 4, range: 1, abilities: ['dodge'], minLevel: 1, filter: 'none', tags: ['SILVESTRE', 'PRIMAL'], fav: ['FOREST'] , evolutionLevel: 3},
         { e: '🦊', name: 'Raposa', hp: 25, atk: 12, mp: 5, range: 1, scale: 1.5, abilities: ['swift'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/fox.png', tags: ['SILVESTRE', 'MYSTIC'], fav: ['FOREST'] },
         { e: '🦊', name: 'Raposa de Fogo', hp: 35, atk: 15, mp: 5, range: 1, abilities: ['swift', 'burn'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/firefox-2.png', tags: ['FIRE', 'SILVESTRE'], fav: ['FOREST', 'ASHES'] },
         { e: '🐺', name: 'Lobo', hp: 35, atk: 12, mp: 4, range: 1, abilities: [], minLevel: 2, filter: 'none', tags: ['STALKER', 'ICE'], fav: ['SNOW'] },
         { e: '🐗', name: 'Javali', hp: 50, atk: 8, mp: 3, range: 1, abilities: [], minLevel: 2, filter: 'none', tags: ['STALKER', 'ROCK'], fav: ['PLAINS'] },
-        { e: '🐻', name: 'Urso', hp: 65, atk: 15, mp: 3, range: 1, abilities: ['stun'], minLevel: 2, filter: 'none', tags: ['MYSTIC', 'SILVESTRE'], fav: ['FOREST'] },
+        { e: '🐻', name: 'Urso', hp: 65, atk: 15, mp: 3, range: 1, abilities: ['stun'], minLevel: 2, filter: 'none', tags: ['MYSTIC', 'SILVESTRE'], fav: ['FOREST'] , evolutionLevel: 2},
         { e: '🐘', name: 'Elefante', hp: 90, atk: 12, mp: 2, range: 1, abilities: [], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/elephant.png', tags: ['PRIMAL', 'SAND'], fav: ['DESERT'] },
-        { e: '🦁', name: 'Leão Selvagem', hp: 80, atk: 18, mp: 4, range: 1, abilities: ['leadership'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/lion.png', tags: ['STALKER', 'SAND'], fav: ['DESERT'] },
+        { e: '🦁', name: 'Leão Selvagem', hp: 80, atk: 18, mp: 4, range: 1, abilities: ['leadership'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/lion.png', tags: ['STALKER', 'SAND'], fav: ['DESERT'] , evolutionLevel: 3},
         { e: '🕷️', name: 'Aranha Gigante', hp: 40, atk: 14, mp: 4, range: 1, abilities: ['poison', 'camouflage'], minLevel: 2, filter: 'none', tags: ['VENOM', 'UMBRAL'], fav: ['FOREST'] },
         { e: '🐯', name: 'Tigre', hp: 55, atk: 16, mp: 5, range: 1, abilities: ['dodge'], minLevel: 3, filter: 'none', tags: ['STALKER', 'SILVESTRE'], fav: ['FOREST'] },
         { e: '🪨', name: 'Golem de Pedra', hp: 100, atk: 10, mp: 2, range: 1, abilities: ['pierce'], minLevel: 4, filter: 'none', sprite: 'img/sprites/Novos 8bits/boss/rock-golem.png', tags: ['ROCK', 'CARAPACE'], fav: ['MOUNTAIN'] },
         { e: '🦘', name: 'Canguru', hp: 45, mp: 4, atk: 12, range: 1, abilities: ['dodge'], filter: 'none', tags: ['SILVESTRE', 'SAND'], fav: ['DESERT', 'PLAINS'] },
-        { e: '🦌', name: 'Cervo', hp: 35, mp: 5, atk: 10, range: 1, abilities: ['swift'], filter: 'brightness(120%) drop-shadow(0 0 2px yellow)', tags: ['CELESTIAL', 'SILVESTRE'], fav: ['FOREST'] },
+        { e: '🦌', name: 'Cervo', sprite: 'img/sprites/Novos Aquarela/cervo.png', hp: 35, mp: 5, atk: 10, range: 1, abilities: ['swift'], filter: 'brightness(120%) drop-shadow(0 0 2px yellow)', tags: ['CELESTIAL', 'SILVESTRE'], fav: ['FOREST'] },
         { e: '🦎', name: 'Salamandra', hp: 40, mp: 3, atk: 14, range: 1, scale: 1.2, abilities: ['burn'], filter: 'hue-rotate(-50deg) saturate(200%)', tags: ['FIRE', 'CARAPACE'], fav: ['MOUNTAIN', 'DESERT'] },
         { e: '🐕‍🦺', name: 'Cão Infernal', hp: 50, mp: 4, atk: 16, range: 1, abilities: ['swift'], filter: 'none', sprite: 'img/sprites/Novos 8bits/units/hotweiler.png', tags: ['FIRE', 'UMBRAL'], fav: ['MOUNTAIN'] },
         { e: '🐕', name: 'Filhote de Hotweiler', hp: 35, mp: 4, atk: 11, range: 1, abilities: ['swift'], filter: 'none', sprite: 'img/sprites/Novos 8bits/baby/baby-hotweiler.png', tags: ['FIRE', 'PRIMAL'], fav: ['MOUNTAIN', 'PLAINS'] },
@@ -1062,10 +1062,10 @@ const BEASTS = {
         { e: '🌪️', name: 'Saci-Pererê', hp: 45, atk: 14, mp: 6, range: 1, abilities: ['swift', 'dodge'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/perere.png', tags: ['SILVESTRE', 'STALKER'], fav: ['FOREST'] },
         { e: '🧌', name: 'Goblin Saqueador', hp: 30, atk: 11, mp: 5, range: 1, abilities: ['hit_run'], minLevel: 1, filter: 'none', sprite: 'img/sprites/goblin.png', tags: ['STALKER', 'SILVESTRE'], fav: ['FOREST'] },
         { e: '🦌', name: 'Jackalope', hp: 35, atk: 13, mp: 6, range: 1, abilities: ['swift'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/jackalope.png', tags: ['SILVESTRE', 'MYSTIC'], fav: ['PLAINS', 'FOREST'] },
-        { e: '🦎', name: 'Lagarto Escarlate', hp: 40, atk: 14, mp: 4, range: 1, abilities: ['poison'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/lizard.png', tags: ['VENOM', 'FIRE'], fav: ['DESERT', 'SWAMP'] },
+        { e: '🦎', name: 'Lagarto Escarlate', hp: 40, atk: 14, mp: 4, range: 1, abilities: ['poison'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/lizard.png', tags: ['VENOM', 'FIRE'], fav: ['DESERT', 'SWAMP'] , evolutionLevel: 2},
         { e: '🦎', name: 'Lagarto de Gola', hp: 42, atk: 13, mp: 5, range: 1, abilities: ['swift', 'dodge'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/lizard-gola.png', tags: ['SILVESTRE', 'SAND'], fav: ['DESERT', 'PLAINS'] },
         { e: '💀', name: 'Esqueleto Guerreiro', hp: 45, atk: 12, mp: 3, range: 1, abilities: ['counter'], minLevel: 2, filter: 'none', sprite: 'img/sprites/esqueleto.png', tags: ['UMBRAL'], fav: ['SWAMP', 'ASHES'] },
-        { e: '🧟', name: 'Zumbi Ancião', hp: 60, atk: 15, mp: 2, range: 1, abilities: ['counter', 'lifesteal'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/zombie.png', tags: ['UMBRAL'], fav: ['SWAMP', 'ASHES'] },
+        { e: '🧟', name: 'Zumbi Ancião', hp: 60, atk: 15, mp: 2, range: 1, abilities: ['counter', 'lifesteal'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/zombie.png', tags: ['UMBRAL'], fav: ['SWAMP', 'ASHES'] , evolutionLevel: 2},
         { e: '🦊', name: 'Raposa de Quatro Caudas', hp: 40, atk: 16, mp: 6, range: 1, scale: 1.2, abilities: ['swift', 'dodge'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/kitsune.png', tags: ['MYSTIC', 'SILVESTRE'], fav: ['FOREST'] },
         { e: '🧛', name: 'Vampiro Errante', hp: 55, atk: 17, mp: 5, range: 1, abilities: ['lifesteal', 'dodge'], minLevel: 3, filter: 'none', sprite: 'img/units/vampiro.png', tags: ['UMBRAL', 'STALKER'], fav: ['FOREST', 'SWAMP'] },
         { e: '🧛', name: 'Vampiro Ancião', hp: 75, atk: 22, mp: 5, range: 1, abilities: ['lifesteal', 'swift'], minLevel: 4, filter: 'none', sprite: 'img/units/vampiro_anciao.png', tags: ['UMBRAL', 'STALKER'], fav: ['FOREST', 'SWAMP'] },
@@ -1079,7 +1079,7 @@ const BEASTS = {
         { e: '🦁', name: 'Leão do Céu', hp: 60, atk: 19, mp: 5, range: 1, abilities: ['flying', 'leadership'], minLevel: 5, filter: 'none', sprite: 'img/sprites/leao-do-ceu.png', tags: ['WING', 'CELESTIAL'], fav: ['MOUNTAIN', 'PLAINS'] },
         { e: '😈', name: 'Demônio da Lâmina', hp: 70, atk: 22, mp: 4, range: 1, abilities: ['corte_amplo'], minLevel: 5, filter: 'none', sprite: 'img/sprites/blade-demon.png', tags: ['UMBRAL', 'FIRE'], fav: ['ASHES'] },
         { e: '🐕', name: 'Cerberus Sanguinário', hp: 80, atk: 20, mp: 4, range: 1, abilities: ['lifesteal', 'burn'], minLevel: 5, filter: 'none', sprite: 'img/sprites/Novos 8bits/boss/cerberus.png', tags: ['UMBRAL', 'FIRE'], fav: ['ASHES', 'SWAMP'] },
-        { e: '👼', name: 'Anjo Vingador', hp: 65, atk: 21, mp: 5, range: 2, abilities: ['flying', 'electric'], minLevel: 5, filter: 'brightness(115%)', sprite: 'img/sprites/Novos 8bits/leaders/angel.png', tags: ['CELESTIAL', 'ELECTRIC'], fav: ['PLAINS'] },
+        { e: '👼', name: 'Anjo Vingador', hp: 65, atk: 21, mp: 5, range: 2, abilities: ['flying', 'electric'], minLevel: 5, filter: 'brightness(115%)', sprite: 'img/sprites/Novos Aquarela/archangel.png', tags: ['CELESTIAL', 'ELECTRIC'], fav: ['PLAINS'] },
 
         // ---- Criaturas do plano ajustar (importadas + fundo removido) ----
         { e: '👁️', name: 'Vigia Abissal', hp: 50, atk: 15, mp: 4, range: 2, abilities: ['bind'], minLevel: 3, filter: 'none', sprite: 'img/sprites/vigia_abissal.png', tags: ['ABYSSAL', 'MYSTIC'], fav: ['WATER'] },
@@ -1154,14 +1154,14 @@ const BEASTS = {
     ],
     WATER: [
         { e: '🐊', name: 'Crocodilo', hp: 55, atk: 14, mp: 3, range: 1, abilities: ['dive'], minLevel: 2, filter: 'none', tags: ['PRIMAL', 'ABYSSAL'], fav: ['WATER'] },
-        { e: '🦈', name: 'Tubarão', hp: 45, atk: 18, mp: 4, range: 1, abilities: ['lifesteal', 'dive'], minLevel: 2, filter: 'none', tags: ['STALKER', 'ABYSSAL'], fav: ['WATER'] },
-        { e: '🦑', name: 'Kraken', hp: 75, atk: 12, mp: 2, range: 1, abilities: ['bind', 'dive'], minLevel: 3, filter: 'none', sprite: 'img/boss/bake_kujira.png', tags: ['MYSTIC', 'ABYSSAL'], fav: ['WATER'] },
+        { e: '🦈', name: 'Tubarão', hp: 45, atk: 18, mp: 4, range: 1, abilities: ['lifesteal', 'dive'], minLevel: 2, filter: 'none', tags: ['STALKER', 'ABYSSAL'], fav: ['WATER'] , evolutionLevel: 2},
+        { e: '🦑', name: 'Kraken', hp: 75, atk: 12, mp: 2, range: 1, abilities: ['bind', 'dive'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/shark.png', tags: ['MYSTIC', 'ABYSSAL'], fav: ['WATER'] },
         { e: '🦀', name: 'Caranguejo Blindado', hp: 65, atk: 12, mp: 2, range: 1, abilities: ['counter'], minLevel: 2, filter: 'none', sprite: 'img/units/caranguejo.png', tags: ['CARAPACE', 'ABYSSAL'], fav: ['WATER'] },
         { e: '🐍', name: 'Enguia Elétrica', hp: 35, atk: 15, mp: 4, range: 1, abilities: ['electric', 'dive'], minLevel: 3, filter: 'hue-rotate(200deg)', tags: ['ELECTRIC', 'ABYSSAL'], fav: ['WATER'] },
-        { e: '🐸', name: 'Sapo', hp: 25, atk: 9, mp: 3, range: 1, abilities: ['poison'], minLevel: 1, filter: 'none', sprite: 'img/units/sapo.png', tags: ['VENOM', 'ABYSSAL'], fav: ['WATER'] },
+        { e: '🐸', name: 'Sapo', hp: 25, atk: 9, mp: 3, range: 1, abilities: ['poison'], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/frog.png', tags: ['VENOM', 'ABYSSAL'], fav: ['WATER'] , evolutionLevel: 2},
         { e: '🦭', name: 'Morsa', hp: 60, mp: 2, atk: 14, range: 1, abilities: ['crystal_skin', 'dive'], filter: 'none', tags: ['ICE', 'ABYSSAL'], fav: ['WATER', 'SNOW'] },
-        { e: '🐴', name: 'Hipocampo', hp: 50, mp: 5, atk: 13, range: 1, abilities: ['dive', 'swift'], minLevel: 2, filter: 'none', sprite: 'img/units/hipocampo.png', tags: ['ABYSSAL', 'MYSTIC'], fav: ['WATER'] },
-        { e: '🐋', name: 'Baleia', hp: 95, mp: 3, atk: 16, range: 1, abilities: ['dive', 'carapace'], minLevel: 3, filter: 'none', sprite: 'img/units/baleia.png', tags: ['ABYSSAL', 'PRIMAL'], fav: ['WATER'] },
+        { e: '🐴', name: 'Hipocampo', hp: 50, mp: 5, atk: 13, range: 1, abilities: ['dive', 'swift'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/hipocampo.png', tags: ['ABYSSAL', 'MYSTIC'], fav: ['WATER'] },
+        { e: '🐋', name: 'Baleia', hp: 95, mp: 3, atk: 16, range: 1, abilities: ['dive', 'carapace'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/whale.png', tags: ['ABYSSAL', 'PRIMAL'], fav: ['WATER'] },
         {"e": "🐬", "name": "Boto", "hp": 50, "atk": 15, "mp": 5, "range": 1, "abilities": ["dive", "swift"], "minLevel": 2, "filter": "none", "sprite": "img/sprites/Novos 8bits/units/boto-dia.png", "tags": ["ABYSSAL", "MYSTIC"], "fav": ["WATER"]},
         {"e": "🐸", "name": "Sapo de Fogo", "hp": 40, "atk": 14, "mp": 4, "range": 1, "abilities": ["burn", "dive"], "minLevel": 2, "filter": "none", "sprite": "img/sprites/Novos 8bits/units/fire-frog.png", "tags": ["FIRE", "ABYSSAL"], "fav": ["WATER", "ASHES"]},
         {"e": "🐸", "name": "Sapo Fantasma", "hp": 38, "atk": 13, "mp": 4, "range": 1, "abilities": ["dodge", "dive"], "minLevel": 2, "filter": "none", "sprite": "img/sprites/Novos 8bits/units/ghost-frog.png", "tags": ["UMBRAL", "ABYSSAL"], "fav": ["WATER", "SWAMP"]},
@@ -1173,9 +1173,9 @@ const BEASTS = {
 
     SNOW: [
         { e: '🐐', name: 'Bode da Neve', hp: 40, atk: 9, mp: 4, range: 2, abilities: [], minLevel: 1, filter: 'none', tags: ['ROCK', 'ICE'], fav: ['MOUNTAIN', 'SNOW'] },
-        { e: '☃️', name: 'Yeti Atirador', hp: 45, atk: 11, mp: 2, range: 2, abilities: ['freeze'], minLevel: 2, filter: 'none', sprite: 'img/boss/yeti.png', tags: ['MYSTIC', 'ICE'], fav: ['SNOW'] },
+        { e: '☃️', name: 'Yeti Atirador', hp: 45, atk: 11, mp: 2, range: 2, abilities: ['freeze'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/boss/yeti.png', tags: ['MYSTIC', 'ICE'], fav: ['SNOW'] , evolutionLevel: 2},
         { e: '🐺', name: 'Lobo do Inverno', hp: 50, atk: 14, mp: 4, range: 1, abilities: ['freeze'], minLevel: 3, filter: 'brightness(200%) grayscale(100%)', sprite: 'img/units/lobo_alfa.png', tags: ['STALKER', 'ICE'], fav: ['SNOW'] },
-        { e: '🐧', name: 'Pinguim', hp: 30, atk: 8, mp: 4, range: 1, scale: 0.8, abilities: [], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/penguin.png', tags: ['ABYSSAL', 'ICE'], fav: ['WATER', 'SNOW'] },
+        { e: '🐧', name: 'Pinguim', hp: 30, atk: 8, mp: 4, range: 1, scale: 0.8, abilities: [], minLevel: 1, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/penguin.png', tags: ['ABYSSAL', 'ICE'], fav: ['WATER', 'SNOW'] , evolutionLevel: 3},
         { e: '🐧', name: 'Pinguim Deslizante', hp: 45, atk: 11, mp: 5, range: 1, abilities: ['swift', 'dodge'], minLevel: 2, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/penguin-2.png', tags: ['ABYSSAL', 'ICE'], fav: ['WATER', 'SNOW'] },
         { e: '🐧', name: 'Pinguim Imperador', hp: 70, atk: 15, mp: 4, range: 1, abilities: ['leadership', 'freeze'], minLevel: 3, filter: 'none', sprite: 'img/sprites/Novos 8bits/units/penguin-3.png', tags: ['ABYSSAL', 'ICE'], fav: ['WATER', 'SNOW'] },
         {"e": "🦌", "name": "Cervo da Neve", "hp": 42, "atk": 12, "mp": 5, "range": 1, "abilities": ["swift", "frost_armor"], "minLevel": 2, "filter": "none", "sprite": "img/sprites/Novos 8bits/units/cervo-neve.png", "tags": ["ICE", "SILVESTRE"], "fav": ["SNOW"]},
@@ -1186,31 +1186,31 @@ const BEASTS = {
         { e: '🦁', sprite: 'img/boss/rei_leao.png', name: 'Rei Leão', hp: 200, atk: 25, mp: 4, range: 1, abilities: ['leadership', 'hit_run'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['PRIMAL', 'SAND'], fav: ['DESERT'], spawnRegion: 'EAST' },
 
         // SUDESTE (Fogo/Cinzas)
-        { e: '🔥', sprite: 'img/sprites/Novos 8bits/boss/ifrit.png', name: 'Fornalha', hp: 220, atk: 28, mp: 3, range: 2, abilities: ['burn', 'carapace'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['FIRE', 'ROCK'], fav: ['ASHES', 'MOUNTAIN'], spawnRegion: 'SE' },
+        { e: '🔥', sprite: 'img/sprites/Novos 8bits/units/lion.png', name: 'Fornalha', hp: 220, atk: 28, mp: 3, range: 2, abilities: ['burn', 'carapace'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['FIRE', 'ROCK'], fav: ['ASHES', 'MOUNTAIN'], spawnRegion: 'SE' },
 
         // SUL (Pântano Tóxico)
-        { e: '🪲', sprite: 'img/sprites/Novos 8bits/boss/centopeia-metalica-3.png', name: 'Centopeia Metálica', hp: 210, atk: 30, mp: 5, range: 1, abilities: ['poison', 'carapace'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['VENOM', 'CARAPACE'], fav: ['SWAMP', 'PLAINS'], spawnRegion: 'SOUTH' },
+        { e: '🪲', sprite: 'img/sprites/Novos 8bits/boss/centopeia-metalica-3.png', name: 'Centopeia Metálica', hp: 210, atk: 30, mp: 5, range: 1, abilities: ['poison', 'carapace'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['VENOM', 'CARAPACE'], fav: ['SWAMP', 'PLAINS'], spawnRegion: 'SOUTH' , evolutionLevel: 3},
 
         // SUDOESTE (Costa Abissal)
-        { e: '🐉', sprite: 'img/sprites/Novos 8bits/boss/grootslang.png', name: 'Hidra Venenosa', hp: 250, atk: 26, mp: 3, range: 2, abilities: ['poison', 'lifesteal'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['ABYSSAL', 'VENOM'], fav: ['WATER'], spawnRegion: 'SW' },
+        { e: '🐉', sprite: 'img/sprites/Novos 8bits/boss/centopeia-metalica-3.png', name: 'Hidra Venenosa', hp: 250, atk: 26, mp: 3, range: 2, abilities: ['poison', 'lifesteal'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['ABYSSAL', 'VENOM'], fav: ['WATER'], spawnRegion: 'SW' },
 
         // OESTE (Floresta)
         { e: '🌳', sprite: 'img/sprites/Novos 8bits/boss/treeslender.png', name: 'Árvore Umbralina', hp: 280, atk: 22, mp: 2, range: 1, abilities: ['lifesteal', 'bind'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['SILVESTRE', 'UMBRAL'], fav: ['FOREST'], spawnRegion: 'WEST' },
 
         // NOROESTE (Montanha)
-        { e: '🐲', sprite: 'img/sprites/Novos 8bits/boss/earth-dragon.png', name: 'Wyvern Ancião', hp: 230, atk: 32, mp: 5, range: 1, abilities: ['flying', 'pierce'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['ROCK', 'WING'], fav: ['MOUNTAIN'], spawnRegion: 'NW' },
+        { e: '🐲', sprite: 'img/sprites/Novos 8bits/units/trent.png', name: 'Wyvern Ancião', hp: 230, atk: 32, mp: 5, range: 1, abilities: ['flying', 'pierce'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['ROCK', 'WING'], fav: ['MOUNTAIN'], spawnRegion: 'NW' },
 
         // NORTE (Neve)
-        { e: '❄️', sprite: 'img/boss/wendigo.png', name: 'Wendigo', hp: 240, atk: 35, mp: 5, range: 1, abilities: ['freeze', 'lifesteal'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['ICE', 'UMBRAL'], fav: ['SNOW'], spawnRegion: 'NORTH' },
+        { e: '❄️', sprite: 'img/boss/wendigo.png', name: 'Wendigo', hp: 240, atk: 35, mp: 5, range: 1, abilities: ['freeze', 'lifesteal'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['ICE', 'UMBRAL'], fav: ['SNOW'], spawnRegion: 'NORTH' , evolutionLevel: 2},
 
         // NORDESTE (Planície / Tormenta)
-        { e: '👼', sprite: 'img/sprites/Novos 8bits/leaders/angel-2.png', name: 'Arcanjo Caído', hp: 200, atk: 38, mp: 5, range: 2, abilities: ['flying', 'electric'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['CELESTIAL', 'ELECTRIC'], fav: ['PLAINS'], spawnRegion: 'NE' },
+        { e: '👼', sprite: 'img/sprites/Novos 8bits/boss/wendigo.png', name: 'Arcanjo Caído', hp: 200, atk: 38, mp: 5, range: 2, abilities: ['flying', 'electric'], minLevel: 1, maxLevel: 99, filter: 'none', tags: ['CELESTIAL', 'ELECTRIC'], fav: ['PLAINS'], spawnRegion: 'NE' },
 
         // CENTRO (Chefe Final Supremo)
-        { e: '🌌', sprite: 'img/boss/leviata.png', name: 'Leviatã Umbral', hp: 600, atk: 50, mp: 4, range: 3, abilities: ['corte_amplo', 'crystal_skin'], minLevel: 5, maxLevel: 99, filter: 'none', tags: ['ABYSSAL', 'UMBRAL', 'MYSTIC'], fav: ['WATER', 'ASHES'], spawnRegion: 'CENTER' },
+        { e: '🌌', sprite: 'img/sprites/Novos 8bits/leaders/angel.png', name: 'Leviatã Umbral', hp: 600, atk: 50, mp: 4, range: 3, abilities: ['corte_amplo', 'crystal_skin'], minLevel: 5, maxLevel: 99, filter: 'none', tags: ['ABYSSAL', 'UMBRAL', 'MYSTIC'], fav: ['WATER', 'ASHES'], spawnRegion: 'CENTER' , evolutionLevel: 3},
 
         // NOVOS BOSSES 8-BIT
-        { e: '🐋', sprite: 'img/boss/bake_kujira.png', name: 'Bake-Kujira', hp: 450, atk: 42, mp: 4, range: 2, abilities: ['dive', 'lifesteal', 'bind'], minLevel: 4, maxLevel: 99, filter: 'none', tags: ['ABYSSAL', 'UMBRAL'], fav: ['WATER'], spawnRegion: 'SW' },
+        { e: '🐋', sprite: 'img/sprites/Novos 8bits/boss/leviatan-3.png', name: 'Bake-Kujira', hp: 450, atk: 42, mp: 4, range: 2, abilities: ['dive', 'lifesteal', 'bind'], minLevel: 4, maxLevel: 99, filter: 'none', tags: ['ABYSSAL', 'UMBRAL'], fav: ['WATER'], spawnRegion: 'SW' },
         { e: '🐋', sprite: 'img/boss/baleia_cosmica.png', name: 'Baleia Cósmica', hp: 500, atk: 40, mp: 5, range: 2, abilities: ['flying', 'crystal_skin'], minLevel: 4, maxLevel: 99, filter: 'none', tags: ['CELESTIAL', 'MYSTIC'], fav: ['PLAINS'], spawnRegion: 'NE' },
         { e: '👑', sprite: 'img/boss/lich_king_eldorado.png', name: 'Rei Lich de Eldorado', hp: 420, atk: 45, mp: 4, range: 2, abilities: ['lifesteal', 'bind', 'counter'], minLevel: 4, maxLevel: 99, filter: 'none', tags: ['UMBRAL', 'SAND'], fav: ['DESERT', 'ASHES'], spawnRegion: 'EAST' },
         { e: '🐍', sprite: 'img/boss/grootslang.png', name: 'Grootslang', hp: 480, atk: 38, mp: 4, range: 1, abilities: ['carapace', 'poison', 'corte_amplo'], minLevel: 4, maxLevel: 99, filter: 'none', tags: ['PRIMAL', 'VENOM'], fav: ['SWAMP', 'MOUNTAIN'], spawnRegion: 'SOUTH' },
@@ -1219,33 +1219,33 @@ const BEASTS = {
     ELITES: [
         // Fogo / Vulcânico
         { e: '🧞‍♂️', sprite: 'img/boss/ifrit.png', name: 'Ifrit', hp: 120, atk: 22, mp: 4, range: 2, abilities: ['burn', 'dodge'], minLevel: 2, filter: 'none', tags: ['FIRE', 'MYSTIC'], fav: ['ASHES'] },
-        { e: '🦅', sprite: 'img/boss/fenghuang.png', name: 'Fênix', hp: 90, atk: 18, mp: 5, range: 2, abilities: ['flying', 'burn'], minLevel: 2, filter: 'none', tags: ['FIRE', 'WING'], fav: ['ASHES'] },
+        { e: '🦅', sprite: 'img/sprites/Novos 8bits/boss/ifrit.png', name: 'Fênix', hp: 90, atk: 18, mp: 5, range: 2, abilities: ['flying', 'burn'], minLevel: 2, filter: 'none', tags: ['FIRE', 'WING'], fav: ['ASHES'] },
         { e: '🔥', sprite: 'img/boss/mula.png', name: 'Mula sem Cabeça', hp: 130, atk: 20, mp: 6, range: 1, abilities: ['hit_run', 'burn'], minLevel: 2, filter: 'none', tags: ['FIRE', 'STALKER'], fav: ['ASHES', 'PLAINS'] },
-        { e: '🐍', sprite: 'img/boss/boitata.png', name: 'Boitatá', hp: 140, atk: 24, mp: 4, range: 1, abilities: ['burn', 'camouflage'], minLevel: 3, filter: 'none', tags: ['FIRE', 'VENOM'], fav: ['SWAMP', 'FOREST'] },
-        { e: '🐕', sprite: 'img/boss/cerberus.png', name: 'Cérbero', hp: 150, atk: 26, mp: 4, range: 1, abilities: ['lifesteal', 'burn'], minLevel: 2, filter: 'none', tags: ['FIRE', 'UMBRAL'], fav: ['ASHES', 'SWAMP'] },
-        { e: '🦣', sprite: 'img/boss/mamute.png', name: 'Mamute Colossal', hp: 200, atk: 24, mp: 3, range: 1, abilities: ['carapace', 'stun'], minLevel: 2, filter: 'none', tags: ['ICE', 'PRIMAL'], fav: ['SNOW'] },
+        { e: '🐍', sprite: 'img/sprites/Novos 8bits/units/headless-mula.png', name: 'Boitatá', hp: 140, atk: 24, mp: 4, range: 1, abilities: ['burn', 'camouflage'], minLevel: 3, filter: 'none', tags: ['FIRE', 'VENOM'], fav: ['SWAMP', 'FOREST'] },
+        { e: '🐕', sprite: 'img/sprites/Novos 8bits/boss/boitata.png', name: 'Cérbero', hp: 150, atk: 26, mp: 4, range: 1, abilities: ['lifesteal', 'burn'], minLevel: 2, filter: 'none', tags: ['FIRE', 'UMBRAL'], fav: ['ASHES', 'SWAMP'] , evolutionLevel: 2},
+        { e: '🦣', sprite: 'img/sprites/Novos 8bits/boss/cerberus.png', name: 'Mamute Colossal', hp: 200, atk: 24, mp: 3, range: 1, abilities: ['carapace', 'stun'], minLevel: 2, filter: 'none', tags: ['ICE', 'PRIMAL'], fav: ['SNOW'] , evolutionLevel: 2},
 
         // Neve
-        { e: '🐻‍❄️', sprite: 'img/sprites/Novos 8bits/boss/urso-polar-guerra.png', name: 'Urso de Guerra', hp: 160, atk: 25, mp: 3, range: 1, abilities: ['carapace', 'stun'], minLevel: 2, filter: 'none', tags: ['ICE', 'PRIMAL'], fav: ['SNOW'] },
-        { e: '🦍', sprite: 'img/boss/yeti.png', name: 'Yeti', hp: 180, atk: 22, mp: 3, range: 1, abilities: ['freeze', 'corte_amplo'], minLevel: 2, filter: 'none', tags: ['ICE', 'ROCK'], fav: ['SNOW'] },
-        { e: '🐺', sprite: 'img/units/lobo_alfa.png', name: 'Lobisomem', hp: 110, atk: 28, mp: 5, range: 1, abilities: ['lifesteal', 'swift'], minLevel: 2, filter: 'none', tags: ['ICE', 'STALKER'], fav: ['SNOW', 'FOREST'] },
+        { e: '🐻‍❄️', sprite: 'img/sprites/Novos 8bits/units/mamute.png', name: 'Urso de Guerra', hp: 160, atk: 25, mp: 3, range: 1, abilities: ['carapace', 'stun'], minLevel: 2, filter: 'none', tags: ['ICE', 'PRIMAL'], fav: ['SNOW'] },
+        { e: '🦍', sprite: 'img/sprites/Novos 8bits/boss/urso-polar-guerra.png', name: 'Yeti', hp: 180, atk: 22, mp: 3, range: 1, abilities: ['freeze', 'corte_amplo'], minLevel: 2, filter: 'none', tags: ['ICE', 'ROCK'], fav: ['SNOW'] , evolutionLevel: 2},
+        { e: '🐺', sprite: 'img/sprites/Novos 8bits/boss/yeti.png', name: 'Lobisomem', hp: 110, atk: 28, mp: 5, range: 1, abilities: ['lifesteal', 'swift'], minLevel: 2, filter: 'none', tags: ['ICE', 'STALKER'], fav: ['SNOW', 'FOREST'] , evolutionLevel: 2},
 
         // Floresta / Pântano
-        { e: '🐊', sprite: 'img/boss/cuca.png', name: 'Cuca', hp: 110, atk: 15, mp: 3, range: 3, abilities: ['poison', 'bind'], minLevel: 2, filter: 'none', tags: ['VENOM', 'MYSTIC'], fav: ['SWAMP'] },
-        { e: '🦅', sprite: 'img/boss/tuiuiu.png', name: 'Tuiuiú Guardião', hp: 125, atk: 19, mp: 5, range: 2, abilities: ['flying', 'swift'], minLevel: 2, filter: 'none', tags: ['WING', 'SILVESTRE'], fav: ['SWAMP', 'PLAINS'] },
-        { e: '🦅', sprite: 'img/sprites/Novos 8bits/units/grifo.png', name: 'Grifo', hp: 130, atk: 20, mp: 5, range: 1, abilities: ['flying', 'swift'], minLevel: 2, filter: 'none', tags: ['WING', 'SILVESTRE'], fav: ['FOREST', 'MOUNTAIN'] },
-        { e: '👻', sprite: 'img/sprites/Novos 8bits/units/banshe.png', name: 'Banshee', hp: 95, atk: 18, mp: 4, range: 2, abilities: ['dodge', 'bind'], minLevel: 2, filter: 'none', tags: ['UMBRAL', 'MYSTIC'], fav: ['SWAMP'] },
+        { e: '🐊', sprite: 'img/sprites/Novos 8bits/boss/werebear.png', name: 'Cuca', hp: 110, atk: 15, mp: 3, range: 3, abilities: ['poison', 'bind'], minLevel: 2, filter: 'none', tags: ['VENOM', 'MYSTIC'], fav: ['SWAMP'] , evolutionLevel: 2},
+        { e: '🦅', sprite: 'img/sprites/Novos 8bits/boss/cuca.png', name: 'Tuiuiú Guardião', hp: 125, atk: 19, mp: 5, range: 2, abilities: ['flying', 'swift'], minLevel: 2, filter: 'none', tags: ['WING', 'SILVESTRE'], fav: ['SWAMP', 'PLAINS'] , evolutionLevel: 2},
+        { e: '🦅', sprite: 'img/sprites/Novos 8bits/units/tuiuiu.png', name: 'Grifo', hp: 130, atk: 20, mp: 5, range: 1, abilities: ['flying', 'swift'], minLevel: 2, filter: 'none', tags: ['WING', 'SILVESTRE'], fav: ['FOREST', 'MOUNTAIN'] , evolutionLevel: 2},
+        { e: '👻', sprite: 'img/sprites/Novos 8bits/boss/grifo.png', name: 'Banshee', hp: 95, atk: 18, mp: 4, range: 2, abilities: ['dodge', 'bind'], minLevel: 2, filter: 'none', tags: ['UMBRAL', 'MYSTIC'], fav: ['SWAMP'] , evolutionLevel: 2},
 
         // Deserto / Planície / Tempestade
-        { e: '🪱', sprite: 'img/sprites/Novos 8bits/boss/sand-worm.png', name: 'Verme de Areia', hp: 150, atk: 26, mp: 3, range: 1, abilities: ['camouflage', 'stun'], minLevel: 2, filter: 'none', tags: ['SAND', 'STALKER'], fav: ['DESERT'] },
-        { e: '🐎', sprite: 'img/boss/pegaso.png', name: 'Pégaso', hp: 100, atk: 16, mp: 6, range: 1, abilities: ['flying', 'hit_run'], minLevel: 2, filter: 'none', tags: ['WING', 'CELESTIAL'], fav: ['PLAINS'] },
-        { e: '🦅', sprite: 'img/sprites/Novos 8bits/units/thunderbird.png', name: 'Ziz', hp: 140, atk: 22, mp: 5, range: 2, abilities: ['flying', 'electric'], minLevel: 3, filter: 'none', tags: ['WING', 'ELECTRIC'], fav: ['PLAINS', 'MOUNTAIN'] },
-        { e: '🐂', sprite: 'img/boss/mino.png', name: 'Minotauro da Tormenta', hp: 170, atk: 28, mp: 4, range: 1, abilities: ['corte_amplo', 'electric'], minLevel: 3, filter: 'none', tags: ['PRIMAL', 'ELECTRIC'], fav: ['PLAINS'] },
+        { e: '🪱', sprite: 'img/sprites/Novos 8bits/units/banshe.png', name: 'Verme de Areia', hp: 150, atk: 26, mp: 3, range: 1, abilities: ['camouflage', 'stun'], minLevel: 2, filter: 'none', tags: ['SAND', 'STALKER'], fav: ['DESERT'] , evolutionLevel: 2},
+        { e: '🐎', sprite: 'img/sprites/Novos 8bits/boss/sand-worm.png', name: 'Pégaso', hp: 100, atk: 16, mp: 6, range: 1, abilities: ['flying', 'hit_run'], minLevel: 2, filter: 'none', tags: ['WING', 'CELESTIAL'], fav: ['PLAINS'] },
+        { e: '🦅', sprite: 'img/sprites/Novos 8bits/units/pegaso.png', name: 'Ziz', hp: 140, atk: 22, mp: 5, range: 2, abilities: ['flying', 'electric'], minLevel: 3, filter: 'none', tags: ['WING', 'ELECTRIC'], fav: ['PLAINS', 'MOUNTAIN'] },
+        { e: '🐂', sprite: 'img/boss/mino.png', name: 'Minotauro da Tormenta', hp: 170, atk: 28, mp: 4, range: 1, abilities: ['corte_amplo', 'electric'], minLevel: 3, filter: 'none', tags: ['PRIMAL', 'ELECTRIC'], fav: ['PLAINS'] , evolutionLevel: 2},
 
         // Abissal / Montanha / Umbral
-        { e: '🦕', sprite: 'img/boss/plessiossauro.png', name: 'Plessiossauro', hp: 160, atk: 22, mp: 4, range: 1, abilities: ['dive', 'swift'], minLevel: 2, filter: 'none', tags: ['ABYSSAL', 'PRIMAL'], fav: ['WATER'] },
-        { e: '🐉', sprite: 'img/sprites/Novos 8bits/boss/basilisco.png', name: 'Wyvern de Pedra', hp: 150, atk: 20, mp: 4, range: 1, abilities: ['flying', 'carapace'], minLevel: 2, filter: 'none', tags: ['ROCK', 'WING'], fav: ['MOUNTAIN'] },
-        { e: '🎃', sprite: 'img/boss/cavaleiro_cabeça.png', name: 'Cavaleiro Sem Cabeça', hp: 140, atk: 25, mp: 5, range: 1, abilities: ['hit_run', 'lifesteal'], minLevel: 3, filter: 'none', tags: ['UMBRAL', 'STALKER'], fav: ['DESERT', 'ASHES'] }
+        { e: '🦕', sprite: 'img/sprites/Novos 8bits/boss/minotauro.png', name: 'Plessiossauro', hp: 160, atk: 22, mp: 4, range: 1, abilities: ['dive', 'swift'], minLevel: 2, filter: 'none', tags: ['ABYSSAL', 'PRIMAL'], fav: ['WATER'] },
+        { e: '🐉', sprite: 'img/sprites/Novos 8bits/boss/plessio.png', name: 'Wyvern de Pedra', hp: 150, atk: 20, mp: 4, range: 1, abilities: ['flying', 'carapace'], minLevel: 2, filter: 'none', tags: ['ROCK', 'WING'], fav: ['MOUNTAIN'] },
+        { e: '🎃', sprite: 'img/boss/cavaleiro_cabeça.png', name: 'Cavaleiro Sem Cabeça', hp: 140, atk: 25, mp: 5, range: 1, abilities: ['hit_run', 'lifesteal'], minLevel: 3, filter: 'none', tags: ['UMBRAL', 'STALKER'], fav: ['DESERT', 'ASHES'] , evolutionLevel: 2}
     ]
 };
 
@@ -1259,32 +1259,32 @@ const ALL_BEASTS = [...BEASTS.LAND, ...BEASTS.WATER, ...BEASTS.SNOW, ...BEASTS.B
 // ==========================================
 const BEAST_SPRITE_MAP = {
     "Abismo Carmesim": "img/sprites/abismo_carmesim.png",
-    "Anjo": "img/sprites/Novos 8bits/leaders/angel.png",
-    "Anjo Vingador": "img/sprites/Novos 8bits/leaders/angel.png",
+    "Anjo": "img/sprites/Novos Aquarela/archangel.png",
+    "Anjo Vingador": "img/sprites/Novos Aquarela/archangel.png",
     "Anubis": "img/sprites/Novos 8bits/leaders/anubis.png",
     "Aparição Argêntea": "img/sprites/aparicao_argentea.png",
     "Apófis": "img/sprites/Novos 8bits/boss/apophis.png",
     "Aranha Gigante": "img/sprites/Novos 8bits/boss/manticore.png",
     "Aravata": "img/sprites/Novos 8bits/boss/aravata.png",
-    "Arcanjo Caído": "img/sprites/Novos 8bits/leaders/angel-2.png",
-    "Arcanjo Celestial": "img/sprites/Novos 8bits/leaders/angel.png",
-    "Arqueira": "img/sprites/Novos 8bits/leaders/darkelf-archer.png",
+    "Arcanjo Caído": "img/sprites/Novos Aquarela/archangel-2.png",
+    "Arcanjo Celestial": "img/sprites/Novos Aquarela/archangel.png",
+    "Arqueira": "img/sprites/Novos Aquarela/forestelf-archer.png",
     "Arqueira Elfa": "img/sprites/Novos 8bits/leaders/elf-archer-2.png",
-    "Arquimago": "img/sprites/Novos 8bits/leaders/archemage.png",
+    "Arquimago": "img/sprites/Novos Aquarela/mage.png",
     "Assassino Sombrio": "img/sprites/assassin.png",
     "Bake-Kujira": "img/sprites/Novos 8bits/boss/bake-kujira.png",
     "Baleia": "img/sprites/Novos 8bits/units/whale.png",
     "Baleia Cósmica": "img/boss/baleia_cosmica.png",
     "Banshee": "img/sprites/Novos 8bits/units/banshe.png",
     "Basilisco": "img/sprites/Novos 8bits/boss/basilisco.png",
-    "Bem-te-vi": "img/sprites/Novos 8bits/units/bemtevi.png",
+    "Bem-te-vi": "img/sprites/Novos Aquarela/bemtevi.png",
     "Bigfoot": "img/sprites/Novos 8bits/units/bigfoot.png",
     "Bode da Neve": "img/units/bode_da_neve.png",
     "Boitatá": "img/sprites/Novos 8bits/boss/boitata.png",
     "Boto": "img/sprites/Novos 8bits/units/boto-dia.png",
     "Brontossauro": "img/sprites/Novos 8bits/boss/mokele-mbembe.png",
     "Bruto das Dunas": "img/sprites/bruto_das_dunas.png",
-    "Bruxa": "img/sprites/Novos 8bits/leaders/witch.png",
+    "Bruxa": "img/sprites/Novos Aquarela/witch.png",
     "Canguru": "img/sprites/Novos 8bits/units/canguru.png",
     "Canguru Rochoso": "img/sprites/Novos 8bits/boss/rock-canguru.png",
     "Capelobo": "img/sprites/Novos 8bits/boss/capelobo.png",
@@ -1292,16 +1292,16 @@ const BEAST_SPRITE_MAP = {
     "Cavaleiro Lunar": "img/sprites/cavaleiro_lunar.png",
     "Cavaleiro Sem Cabeça": "img/boss/cavaleiro_cabeça.png",
     "Cavaleiro Templário": "img/sprites/Novos 8bits/leaders/templar-3.png",
-    "Cavalo": "img/sprites/Novos 8bits/units/horse.png",
-    "Caçador": "img/sprites/Novos 8bits/leaders/hunter.png",
-    "Caçador Feroz": "img/sprites/Novos 8bits/leaders/hunter.png",
+    "Cavalo": "img/sprites/Novos Aquarela/horse.png",
+    "Caçador": "img/sprites/Novos Aquarela/hunter.png",
+    "Caçador Feroz": "img/sprites/Novos Aquarela/hunter.png",
     "Caçador Ocre": "img/sprites/cacador_ocre.png",
     "Centauro Espectral": "img/sprites/Novos 8bits/leaders/mystic-centaur.png",
     "Centopeia Metálica": "img/sprites/Novos 8bits/boss/centopeia-metalica-3.png",
     "Cerberus Sanguinário": "img/sprites/Novos 8bits/boss/cerberus.png",
-    "Cervo": "img/sprites/Novos 8bits/units/cervo.png",
+    "Cervo": "img/sprites/Novos Aquarela/cervo.png",
     "Cervo da Neve": "img/sprites/Novos 8bits/units/cervo-neve.png",
-    "Chefe Orc": "img/sprites/Novos 8bits/leaders/orc.png",
+    "Chefe Orc": "img/sprites/Novos Aquarela/orclord.png",
     "Cobra": "img/sprites/Novos 8bits/units/snake.png",
     "Coelho": "img/units/coelho.png",
     "Colosso Umbral": "img/sprites/colosso_umbral.png",
@@ -1309,16 +1309,16 @@ const BEAST_SPRITE_MAP = {
     "Coruja Lunar": "img/sprites/Novos 8bits/units/moon-owl.png",
     "Coruja Maga": "img/sprites/Novos 8bits/boss/coruja-mage.png",
     "Coruja Umbral": "img/sprites/Novos 8bits/units/coruja-umbral.png",
-    "Corvo": "img/sprites/Novos 8bits/units/crow.png",
+    "Corvo": "img/sprites/Novos Aquarela/crow.png",
     "Crocodilo": "img/boss/spino.png",
-    "Cthullu": "img/sprites/Novos 8bits/leaders/cthulhu.png",
+    "Cthullu": "img/sprites/Novos Aquarela/cthulhu.png",
     "Cuca": "img/sprites/Novos 8bits/boss/cuca.png",
     "Cão Infernal": "img/sprites/Novos 8bits/units/hotweiler.png",
     "Cérbero": "img/sprites/Novos 8bits/boss/cerberus.png",
     "Demônio da Lâmina": "img/sprites/blade-demon.png",
     "Devorador das Sombras": "img/sprites/devorador_sombras.png",
     "Dino Blindado": "img/sprites/dino-carapaca.png",
-    "Doutor da Praga": "img/sprites/Novos 8bits/leaders/plague-doctor.png",
+    "Doutor da Praga": "img/sprites/Novos Aquarela/plaguedoctor.png",
     "Doutor da Praga Ígneo": "img/sprites/Novos 8bits/leaders/plague-doctor-fire.png",
     "Dragão Esqueleto": "img/sprites/Novos 8bits/boss/eskeleton-dragon.png",
     "Dragão Sombrio": "img/sprites/Novos 8bits/boss/dark-dragon.png",
@@ -1328,7 +1328,7 @@ const BEAST_SPRITE_MAP = {
     "Dragão do Gelo": "img/sprites/Novos 8bits/boss/ice-dragon.png",
     "Dragão-Morcego": "img/sprites/Novos 8bits/units/bat-dragon.png",
     "Elefante": "img/sprites/Novos 8bits/units/elephant.png",
-    "Elfo da Floresta": "img/sprites/Novos 8bits/leaders/forest-elf.png",
+    "Elfo da Floresta": "img/sprites/Novos Aquarela/forestelf-archer.png",
     "Enguia Elétrica": "img/sprites/Novos 8bits/units/snake.png",
     "Entidade Ancestral I": "img/sprites/Novos 8bits/boss/IMG-20261118-WA0017.png",
     "Entidade Ancestral II": "img/sprites/Novos 8bits/boss/IMG-20261118-WA0019.png",
@@ -1378,7 +1378,7 @@ const BEAST_SPRITE_MAP = {
     "Grifo-Coruja": "img/sprites/Novos 8bits/boss/grifo-coruja.png",
     "Grootslang": "img/sprites/Novos 8bits/boss/grootslang.png",
     "Guardião das Areias": "img/sprites/guardiao_das_areias.png",
-    "Guerreiro Fantasma": "img/sprites/Novos 8bits/leaders/ghost-warrior.png",
+    "Guerreiro Fantasma": "img/sprites/Novos Aquarela/frostghost-warrior.png",
     "Gárgula Anciã": "img/sprites/Novos 8bits/leaders/gargula.png",
     "Gárgula Cinzenta": "img/sprites/gargula_cinzenta.png",
     "Hidra Venenosa": "img/sprites/Novos 8bits/boss/grootslang.png",
@@ -1424,7 +1424,7 @@ const BEAST_SPRITE_MAP = {
     "Morto-Vivo de Eldorado": "img/sprites/Novos 8bits/units/eldorado-undead.png",
     "Mosassauro": "img/sprites/Novos 8bits/units/mosassauro.png",
     "Mula sem Cabeça": "img/sprites/Novos 8bits/units/headless-mula.png",
-    "Necromante": "img/sprites/Novos 8bits/leaders/necromante.png",
+    "Necromante": "img/sprites/Novos Aquarela/necromante.png",
     "Nessie": "img/sprites/Novos 8bits/boss/ness.png",
     "Ogro Azul": "img/sprites/blue_ogre.png",
     "Ouriço Elétrico": "img/sprites/Novos 8bits/units/eletric-hedgehog.png",
@@ -1464,7 +1464,7 @@ const BEAST_SPRITE_MAP = {
     "Sátiro": "img/sprites/Novos 8bits/units/satiro.png",
     "Súcubo": "img/sprites/Novos 8bits/leaders/succubus.png",
     "Súcubo Voraz": "img/sprites/Novos 8bits/leaders/succubus.png",
-    "T-Rex": "img/sprites/Novos 8bits/leaders/Rock-rex.png",
+    "T-Rex": "img/sprites/Novos Aquarela/rockrex.png",
     "Tamanduá": "img/sprites/Novos 8bits/units/tamandua.png",
     "Tartaruga": "img/sprites/Novos 8bits/units/turtle.png",
     "Templário": "img/sprites/Novos 8bits/leaders/templar-3.png",
@@ -1500,7 +1500,7 @@ const BEAST_SPRITE_MAP = {
 };
 
 const ARTIFACTS = [
-    { id: 'art_hp', sprite: 'img/sprites/itens/calice_esmeralda.png', name: 'Cálice Vital', icon: null, desc: '+15 HP Máx (Tropas).', cost: 15, rarity: 'rare', color: 'var(--rarity-rare)' },
+    { id: 'art_hp', sprite: 'img/sprites/Novos 8bits/units/headless-mula.png', name: 'Cálice Vital', icon: null, desc: '+15 HP Máx (Tropas).', cost: 15, rarity: 'rare', color: 'var(--rarity-rare)' },
     { id: 'art_atk', sprite: 'img/sprites/itens/sword.png', name: 'Lâmina de Sangue', icon: null, desc: '+8 Ataque (Tropas).', cost: 20, rarity: 'epic', color: 'var(--rarity-epic)' },
     { id: 'art_move', sprite: 'img/sprites/itens/boots.png', name: 'Botas de Hermes', icon: null, desc: '+1 Movimento pro Herói.', cost: 15, rarity: 'rare', color: 'var(--rarity-rare)' },
     { id: 'art_tame', sprite: 'img/sprites/itens/amuleto_olho.png', name: 'Anel do Domador', icon: null, desc: '+20% chance de Domar.', cost: 18, rarity: 'epic', color: 'var(--rarity-epic)' },
@@ -1813,6 +1813,92 @@ const LORE_DIALOGUES = {
             "Suas feras primitivas vão virar casacos de pele!"
         ]
     }
+};
+
+// ==========================================
+// REMOÇÃO DE FUNDO PARA IMAGENS HTML (IMG tags)
+// O engine.js já faz flood-fill no canvas para sprites desenhados em
+// batalha, mas imagens como <img src> nas telas de UI (seleção de
+// líder, retrato lateral, combat forecast, diálogos) não passam por
+// esse cache. Esta função aplica o mesmo algoritmo de flood-fill a
+// partir das bordas para remover fundo branco/sólido e retorna um
+// data URL com fundo transparente.
+// ==========================================
+window.stripBgCache = {};
+
+window.stripBg = async function (src) {
+    if (window.stripBgCache[src]) return window.stripBgCache[src];
+
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(img, 0, 0);
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const data = imgData.data;
+
+                // Verifica se já tem alfa suficiente
+                let transparentCount = 0;
+                let sampleSteps = 0;
+                for (let i = 3; i < data.length; i += 397) {
+                    sampleSteps++;
+                    if (data[i] < 240) transparentCount++;
+                }
+                const hasAlpha = (transparentCount / sampleSteps) > 0.02;
+
+                if (!hasAlpha) {
+                    // Flood-fill a partir das bordas (mesma lógica do engine.js)
+                    const w = canvas.width;
+                    const h = canvas.height;
+                    const bgR = data[0], bgG = data[1], bgB = data[2];
+                    const tol = 30;
+                    const visited = new Uint8Array(w * h);
+                    const queue = [];
+
+                    for (let x = 0; x < w; x++) {
+                        queue.push(x, 0);
+                        queue.push(x, h - 1);
+                    }
+                    for (let y = 1; y < h - 1; y++) {
+                        queue.push(0, y);
+                        queue.push(w - 1, y);
+                    }
+
+                    while (queue.length > 0) {
+                        const cy = queue.pop();
+                        const cx = queue.pop();
+                        const idx = cy * w + cx;
+                        if (visited[idx]) continue;
+                        visited[idx] = 1;
+
+                        const pIdx = idx * 4;
+                        const r = data[pIdx], g = data[pIdx + 1], b = data[pIdx + 2];
+                        if (Math.abs(r - bgR) <= tol && Math.abs(g - bgG) <= tol && Math.abs(b - bgB) <= tol) {
+                            data[pIdx + 3] = 0;
+                            if (cx > 0 && !visited[idx - 1]) queue.push(cx - 1, cy);
+                            if (cx < w - 1 && !visited[idx + 1]) queue.push(cx + 1, cy);
+                            if (cy > 0 && !visited[idx - w]) queue.push(cx, cy - 1);
+                            if (cy < h - 1 && !visited[idx + w]) queue.push(cx, cy + 1);
+                        }
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                }
+
+                const dataUrl = canvas.toDataURL('image/png');
+                window.stripBgCache[src] = dataUrl;
+                resolve(dataUrl);
+            } catch (e) {
+                console.warn('stripBg falhou para', src, e);
+                resolve(src);
+            }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+    });
 };
 
 // ==========================================

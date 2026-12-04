@@ -1,13 +1,13 @@
 import fs from 'fs';
 let data = fs.readFileSync('js/data.js', 'utf8');
 const landSpriteMap = {
-  'Pássaro': "img/sprites/Novos 8bits/units/crow.png",
-  'Bem-te-vi': "img/sprites/Novos 8bits/units/bemtevi.png",
-  'Corvo': "img/sprites/Novos 8bits/units/crow.png",
+  'Pássaro': "img/sprites/Novos Aquarela/crow.png",
+  'Bem-te-vi': "img/sprites/Novos Aquarela/bemtevi.png",
+  'Corvo': "img/sprites/Novos Aquarela/crow.png",
   'Tartaruga': "img/sprites/Novos 8bits/units/turtle.png",
-  'Cavalo': "img/sprites/Novos 8bits/units/horse.png",
-  'Pesadelo': "img/sprites/Novos 8bits/units/nightmare.png",
-  'Unicórnio': "img/sprites/Novos 8bits/units/unicorn.png",
+  'Cavalo': "img/sprites/Novos Aquarela/horse.png",
+  'Pesadelo': "img/sprites/Novos Aquarela/horse-2-nightmare.png",
+  'Unicórnio': "img/sprites/Novos Aquarela/horse-2-unicorn.png",
   'Morcego': "img/sprites/Novos 8bits/units/bat.png",
   'Cobra': "img/sprites/Novos 8bits/units/snake.png",
   'Escorpião': "img/sprites/Novos 8bits/units/scorpion.png",
@@ -22,7 +22,7 @@ const landSpriteMap = {
   'Tigre': "img/sprites/Novos 8bits/units/tiger.png",
   'Golem de Pedra': "img/sprites/Novos 8bits/boss/rock-golem.png",
   'Canguru': "img/sprites/Novos 8bits/units/canguru.png",
-  'Cervo': "img/sprites/Novos 8bits/units/cervo.png",
+  'Cervo': "img/sprites/Novos Aquarela/cervo.png",
   'Salamandra': "img/sprites/Novos 8bits/units/lizard-gola.png",
   'Cão Infernal': "img/sprites/Novos 8bits/units/hotweiler.png",
   'Filhote de Hotweiler': "img/sprites/Novos 8bits/baby/baby-hotweiler.png",
@@ -39,7 +39,7 @@ const landSpriteMap = {
   'Coruja Umbral': "img/sprites/Novos 8bits/units/coruja-umbral.png",
   'Sauropode Ancião': "img/sprites/Novos 8bits/units/mosassauro.png",
   'Cerberus Sanguinário': "img/sprites/Novos 8bits/boss/cerberus.png",
-  'Anjo Vingador': "img/sprites/Novos 8bits/leaders/angel.png",
+  'Anjo Vingador': "img/sprites/Novos Aquarela/archangel.png",
 };
 
 function applySpriteReplacements(spriteMap) {

@@ -661,6 +661,11 @@ window.openContinentMap = function() {
                             <div class="fc-caption">chance de captura</div>
                         </div>
                     `;
+                    (async function () {
+                        fc.querySelectorAll('img').forEach(async function (imgEl) {
+                            imgEl.src = await window.stripBg(imgEl.src);
+                        });
+                    })();
                     fc.style.display = 'flex';
                 }
                 // --- PREVISÃO DE COMBATE ---
@@ -692,6 +697,11 @@ window.openContinentMap = function() {
                                 <div class="fc-row">${fcIco(FC_ICO.wind, '#00c8ff')}<b style="color:#7fd8ff;">${dodgeC}%</b><span>esquiva</span></div>
                             </div>
                         `;
+                        (async function () {
+                            fc.querySelectorAll('img').forEach(async function (imgEl) {
+                                imgEl.src = await window.stripBg(imgEl.src);
+                            });
+                        })();
                         lastForecastTarget = target;
                         lastForecastAttacker = su;
                     }

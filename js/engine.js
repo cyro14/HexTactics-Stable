@@ -98,6 +98,38 @@ class Unit {
             if (dynSpr) this.sprite = dynSpr;
         }
 
+        // Resolve o sprite final considerando evolução e dia/noite
+        this._baseSprite = this.sprite;
+
+        // ==========================================
+        // SISTEMA DE SPRITE DINÂMICO (Evolução + Dia/Noite)
+        // ==========================================
+        // Resolve o sprite final baseado em:
+        // 1. evolutionLevel: 1=base(sem número), 2=-2, 3=-3
+        // 2. diaSprite/noiteSprite: troca conforme fase do dia (TOD)
+        this.getSprite = function () {
+            let sprite = this._baseSprite || this.sprite;
+
+            // Evolução: se evolutionLevel > 1, adiciona -N ao nome do arquivo
+            if (this.evolutionLevel && this.evolutionLevel > 1 && sprite) {
+                const base = sprite.replace(/\.(png|jpg)$/i, '');
+                const ext = sprite.match(/\.(png|jpg)$/i)?.[1] || 'png';
+                sprite = `${base}-${this.evolutionLevel}.${ext}`;
+            }
+
+            // Dia/Noite: se unidade tem diaSprite/noiteSprite, troca conforme TOD
+            if ((this.diaSprite || this.noiteSprite) && typeof game !== 'undefined' && game.renderer) {
+                const phase = game.renderer.getTODPhase();
+                if (phase === 'night' && this.noiteSprite) {
+                    sprite = this.noiteSprite;
+                } else if (phase !== 'night' && this.diaSprite) {
+                    sprite = this.diaSprite;
+                }
+            }
+
+            return sprite;
+        };
+
         this.equipment = (d.equipment || []).map(e => {
             if (typeof e === 'string' && typeof ITEMS !== 'undefined') {
                 let foundId = Object.keys(ITEMS).find(k => ITEMS[k].icon === e);
@@ -2061,7 +2093,7 @@ class Game {
 // ZOOM DE CÂMERA: multiplica o hex "encaixado na tela" para renderizar a
 // arte HD dos tiles perto da resolução nativa (hexágonos grandes, sem
 // reduzir a textura). O mapa escapa da viewport e navega com pan/pinça.
-const HEX_ZOOM = 1.5;
+const HEX_ZOOM = 1.85;
 
 class Renderer {
     constructor(canvas, game) {
@@ -2156,6 +2188,9 @@ class Renderer {
     }
     getPosUnscaled(q, r) { return { x: this.hexSize * Math.sqrt(3) * (q + r / 2) + this.hexSize, y: this.hexSize * 1.5 * r + this.hexSize }; }
     getPos(q, r) { const u = this.getPosUnscaled(q, r); return { x: u.x + this.offsetX, y: u.y + this.offsetY }; }
+    isOnScreen(x, y, margin = this.hexSize * 1.6) {
+        return x >= -margin && x <= this.canvas.width + margin && y >= -margin && y <= this.canvas.height + margin;
+    }
     // carrega e cacheia sprite de item
     _getItemImage(spritePath) {
         if (!this._itemImgCache) this._itemImgCache = {};
@@ -3387,6 +3422,7 @@ class Renderer {
 
         this.game.map.forEach(hex => {
             const p = this.getPos(hex.q, hex.r);
+            if (!this.isOnScreen(p.x, p.y)) return;
 
             // 1. APLICA A MÁSCARA (CLIP) PARA CORTAR O QUADRADO EM FORMATO HEXAGONAL
             ctx.save();
@@ -3746,7 +3782,7 @@ class Renderer {
             this.game.map.forEach(hex => {
                 if (Hex.distance(su, hex) <= range) {
                     const p = this.getPos(hex.q, hex.r);
-                    this.paintHexAction(p.x, p.y, '232, 200, 74', { fill: 0.14 });
+                    if (this.isOnScreen(p.x, p.y)) this.paintHexAction(p.x, p.y, '232, 200, 74', { fill: 0.14 });
                 }
             });
         }
@@ -4262,6 +4298,7 @@ class Renderer {
                     if (h.terrain && (h.terrain.id === 'LAVA_RIFT' || h.terrain.id === 'BURNING_FOREST')) {
                         const p = this.getPos(h.q, h.r);
                         let lightRadius = this.hexSize * 2.5;
+                        if (!this.isOnScreen(p.x, p.y, lightRadius)) return;
                         let grad = lctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, lightRadius);
                         grad.addColorStop(0, 'rgba(0, 0, 0, 0.9)'); grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                         lctx.fillStyle = grad; lctx.beginPath(); lctx.arc(p.x, p.y, lightRadius, 0, Math.PI * 2); lctx.fill();
@@ -4329,6 +4366,7 @@ class Renderer {
                 if (hex.terrain && hex.terrain.id === 'VILLAGE' && hex.owner === 1) {
                     const p = this.getPos(hex.q, hex.r);
                     const r = lightRadius(3);
+                    if (!this.isOnScreen(p.x, p.y, r)) return;
                     const grad = fctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
                     grad.addColorStop(0, 'rgba(0,0,0,0.95)');
                     grad.addColorStop(0.5, 'rgba(0,0,0,0.75)');

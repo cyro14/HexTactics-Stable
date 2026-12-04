@@ -1148,14 +1148,14 @@ function showPopup(txt, target, col) {
         { duration: 180, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'forwards' }
     );
 
-    // 2) começa a subida lenta
-    setTimeout(() => { el.style.top = (p.y - 100 - stack) + 'px'; }, 60);
+    // 2) começa a subida rápida
+    setTimeout(() => { el.style.top = (p.y - 75 - stack) + 'px'; }, 50);
 
-    // 3) fade aos 3 segundos — meio termo entre "muito rápido" (2s) e "muito lento" (6s)
-    setTimeout(() => { el.style.opacity = '0'; }, 3000);
+    // 3) fade rápido (1.1s) e remoção (1.5s) para não poluir a tela
+    setTimeout(() => { el.style.opacity = '0'; }, 1100);
 
-    // 4) remove aos 4 segundos
-    setTimeout(() => { el.remove(); }, 4000);
+    // 4) remove aos 1.5 segundos
+    setTimeout(() => { el.remove(); }, 1500);
 }
 
 function showMessage(txt, col) {
@@ -2860,6 +2860,12 @@ function updateUI() {
             // canvas: Cão Infernal, Salamandra, Lobo de Mana etc. tingidos)
             const fStyle = u.filter && u.filter !== 'none' ? u.filter : 'none';
             portraitEl.innerHTML = `<img src="${u.sprite}" alt="${u.name}" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;transform:scale(1.6);transform-origin:top center;filter:${fStyle};pointer-events:none;">`;
+            (async function () {
+                const imgEl = portraitEl.querySelector('img');
+                if (imgEl) {
+                    imgEl.src = await window.stripBg(imgEl.src);
+                }
+            })();
         } else {
             portraitEl.classList.add('is-terrain');
             portraitEl.innerHTML = u.emoji;
@@ -3750,6 +3756,14 @@ function openLeaderSelection(isRoguelite, isDuel = false, pickingOpponentFor = n
                     <div class="leader-card-tags">${grimTags}</div>
                 </div>
             `;
+
+            // Remove fundo branco/sólido da arte do líder (flood-fill das bordas)
+            (async function () {
+                const imgEl = btn.querySelector('img');
+                if (imgEl) {
+                    imgEl.src = await window.stripBg(imgEl.src);
+                }
+            })();
 
             btn.onclick = async () => {
                 if (isDuel && !pickingOpponentFor) {
@@ -6905,6 +6919,11 @@ window.playDialogueSequence = async function (sequence) {
                     <div class="dialogue-click" style="font-size: 9px; color: #888; text-align: right; margin-top: 4px;">▼ Toque para avançar</div>
                 </div>
             `;
+            (async function () {
+                overlay.querySelectorAll('img').forEach(async function (imgEl) {
+                    imgEl.src = await window.stripBg(imgEl.src);
+                });
+            })();
         };
 
         overlay.onclick = () => {
