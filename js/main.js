@@ -1663,7 +1663,12 @@ if (typeof setupLogListeners === 'function') setupLogListeners();
 // a orientação e liga a alça de recolher do painel contextual
 if (typeof initBattleResponsiveLayout === 'function') initBattleResponsiveLayout();
 
-// Crônica flutuante (retrato): abre o histórico deslizante
+// Crônica flutuante (retrato): abre/fecha o histórico deslizante
 $('btn-log-fab')?.addEventListener('click', () => {
-    if (typeof openFullLogModal === 'function') openFullLogModal();
+    const modal = $('full-log-modal');
+    if (modal && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+    } else if (typeof openFullLogModal === 'function') {
+        openFullLogModal();
+    }
 });

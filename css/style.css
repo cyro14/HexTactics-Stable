@@ -6115,6 +6115,8 @@ button.btn-success {
         width: 100% !important;
         max-width: none !important;
         max-height: 62vh !important;
+        z-index: 450 !important;
+        pointer-events: auto !important;
         transform: none !important;
         margin: 0 !important;
         border-radius: 14px 14px 0 0 !important;
@@ -6129,7 +6131,7 @@ button.btn-success {
         to { transform: translateY(0); }
     }
     #full-log-modal .battle-modal-title { font-size: 13px; padding: 12px 14px; flex-shrink: 0; }
-    #full-log-modal .battle-modal-body { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; padding: 10px 14px; font-size: 12px; }
+    #full-log-modal .battle-modal-body { flex: 1 1 auto; min-height: 0; max-height: none !important; overflow-y: auto; padding: 10px 14px; font-size: 12px; }
     #full-log-modal button {
         flex-shrink: 0;
         margin: 0 12px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
