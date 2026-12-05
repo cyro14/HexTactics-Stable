@@ -1829,10 +1829,11 @@ function applyBattleLayoutMode() {
     if (!endBtn || !abGroup || !sideActions) return;
 
     if (BATTLE_PORTRAIT_MQ.matches) {
-        // Retrato: Domar · Cancelar Ação · PRONTO (à direita da barra)
+        // Retrato: Domar · Cancelar Ação na barra; PRONTO vira FAB fixo em #ui-layer
         if (tameBtn) abGroup.appendChild(tameBtn);
         if (cancelBtn) abGroup.appendChild(cancelBtn);
-        abGroup.appendChild(endBtn);
+        const uiLayer = $('ui-layer') || document.body;
+        if (endBtn.parentElement !== uiLayer) uiLayer.appendChild(endBtn);
     } else {
         // Desktop/paisagem: ordem original do painel lateral
         if (tameBtn) sideActions.appendChild(tameBtn);

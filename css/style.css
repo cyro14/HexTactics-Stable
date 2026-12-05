@@ -5881,6 +5881,14 @@ button.btn-success {
 
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+    button, [role="button"], .ab-btn, .spell-slot-lol, .mm-btn, .log-fab, .side-panel-toggle {
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+    }
+    button:focus:not(:focus-visible) { outline: none; }
 }
 
 /* ==========================================
@@ -6170,11 +6178,11 @@ button.btn-success {
         right: 0 !important;
         bottom: 0 !important;
         max-width: none !important;
-        border-radius: 14px 14px 0 0 !important;
+        border-radius: 10px 10px 0 0 !important;
         border-left: none !important;
         border-right: none !important;
         border-bottom: none !important;
-        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 6px 10px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
         /* inset à esquerda: abre espaço para o botão de modo desenvolvedor
            (fixo no canto, z-index 9999) sem cobrir o botão Desfazer */
         padding-left: calc(52px + env(safe-area-inset-left, 0px)) !important;
@@ -6203,15 +6211,28 @@ button.btn-success {
     .ab-end-group .btn-side-action { width: auto; }
     .ab-end-group #btn-tame { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 8px 10px; }
     .ab-end-group #btn-cancel-action { flex: 0 0 auto; margin-top: 0; min-width: 44px; min-height: 44px; padding: 10px; font-size: 9px; }
-    .ab-end-group #btn-end-turn {
-        flex: 0 0 auto;
-        min-width: 96px;
-        min-height: 44px;
-        padding: 8px 16px;
-        font-size: 11px;
-        border-radius: 10px;
+    #btn-end-turn {
+        position: fixed !important;
+        right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+        bottom: calc(var(--battle-ab-h, 64px) + 14px) !important;
+        width: 56px !important;
+        height: 56px !important;
+        min-width: 56px !important;
+        min-height: 56px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 0 !important;
+        gap: 0 !important;
+        border-radius: 50% !important;
+        z-index: 250 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        pointer-events: auto !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, .75), 0 0 14px rgba(201, 162, 39, .45) !important;
     }
-    .ab-end-group #btn-end-turn img { width: 18px; height: 18px; }
+    #btn-end-turn img,
+    #btn-end-turn svg { width: 26px; height: 26px; margin: 0; }
 
     /* Ações dentro do painel: no retrato vivem na barra inferior */
     .side-actions-section { display: none !important; }

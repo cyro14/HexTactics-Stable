@@ -155,7 +155,7 @@ elif kind == "battle":
         panel_gold = count(0, w, int(h * 0.55), int(h * 0.90), lambda r, g, b: r > 150 and g > 100 and b < 90, 2)
         hp_red = count(0, w, int(h * 0.55), int(h * 0.90), lambda r, g, b: r > 150 and g < 110 and b < 100, 2)
         mp_blue = count(0, w, int(h * 0.55), int(h * 0.90), lambda r, g, b: r < 130 and g > 80 and b > 150, 2)
-        ready_gold = count(w - 130, w, h - 110, h, lambda r, g, b: r > 180 and g > 140 and b < 100, 2)
+        ready_gold = count(w - 120, w, h - 200, h - 40, lambda r, g, b: r > 160 and g > 120 and b < 110, 2)
         # crônica em FAB (dourado no canto superior ou botão FAB)
         log_gold = count(0, w, 0, int(h * 0.15), lambda r, g, b: r > 160 and g > 120 and b < 100, 2)
         # action bar: canto inferior esquerdo
