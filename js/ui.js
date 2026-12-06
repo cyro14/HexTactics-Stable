@@ -4710,14 +4710,15 @@ function startGame(load, isRoguelite = false, leaderId = null, isDuel = false, o
             initialSpells = [...assinaturas[lD.name]];
         }
 
-        // 3. Adiciona magias genéricas de Nível 1
+        // 3. Adiciona magias genéricas de Nível 1 (limite máximo de 2 magias iniciais no total)
         // REGRAS:
         // - Tem que ser Nível 1
         // - Tem que bater com as tags do líder
         // - NÃO pode ser uma magia de assinatura de outro líder
-        // 3. Adiciona magias genéricas de Nível 1
-        if (lD.tags) {
+        // - Limite: no máximo 2 magias iniciais por líder
+        if (lD.tags && initialSpells.length < 2) {
             SPELLS.forEach(s => {
+                if (initialSpells.length >= 2) return;
                 // Descobre quem é o verdadeiro dono dessa magia (se houver)
                 let donoDaAssinatura = Object.keys(assinaturas).find(k => assinaturas[k].includes(s.id));
 
