@@ -1642,6 +1642,9 @@ button.btn-success {
     display: inline-block;
     cursor: help;
 }
+.qol-tooltip:hover {
+    z-index: 1000;
+}
 
 .qol-tooltip .qol-tooltiptext {
     visibility: hidden;
@@ -5016,7 +5019,7 @@ button.btn-success {
     position: fixed;
     top: 58px; /* abaixo da barra superior — não cobre os botões do menu */
     right: 0;
-    width: 232px;
+    width: 200px;
     height: calc(100vh - 58px); /* altura CHEIA da tela (abaixo da barra);
                                     o conteúdo compacto fica no topo e as
                                     ações ancoram na base */
@@ -5797,7 +5800,53 @@ button.btn-success {
    sempre acima dela, mesmo com fonte escalada pelo sistema.
    ========================================== */
 :root { --battle-ab-h: 68px; }
-.log-fab { display: none; pointer-events: auto; }
+#combat-log-container { display: none !important; }
+.log-fab {
+    display: flex;
+    position: fixed;
+    top: 68px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(26, 21, 10, .96) 0%, rgba(6, 6, 10, .98) 100%);
+    border: 1px solid rgba(138, 109, 18, .65);
+    color: var(--gold);
+    cursor: pointer;
+    z-index: 40;
+    pointer-events: auto;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(232, 200, 74, .2);
+    transition: transform .15s ease, border-color .15s ease, color .15s ease;
+}
+.log-fab .mm-ico { width: 18px; height: 18px; }
+.log-fab:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.log-fab:active { transform: scale(.94); }
+
+/* Estética consistente do modal de histórico completo */
+#full-log-modal {
+    background: linear-gradient(180deg, rgba(14, 12, 18, .98) 0%, rgba(6, 7, 12, .99) 100%) !important;
+    border: 1px solid rgba(201, 162, 39, .55) !important;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(232, 200, 74, .2) !important;
+}
+#full-log-modal .battle-modal-title {
+    font-family: Cinzel, serif;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(138, 109, 18, .35);
+    background: linear-gradient(180deg, rgba(26, 21, 10, .75), rgba(10, 10, 16, .6));
+}
+#full-log-modal .log-entry {
+    padding: 6px 10px;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, .03);
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    font-size: 12px;
+    line-height: 1.4;
+}
 .side-panel-toggle { display: none; }
 .ab-end-group { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .ab-end-group:empty { display: none; }
@@ -6011,9 +6060,9 @@ button.btn-success {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: flex-start;
-        gap: 6px 14px;
-        padding: 4px 12px 10px;
-        max-height: 30vh;
+        gap: 4px 10px;
+        padding: 2px 10px 8px;
+        max-height: 28vh;
         overflow-y: auto;
     }
 
