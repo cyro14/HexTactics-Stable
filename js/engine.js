@@ -1441,7 +1441,7 @@ class Game {
             }
         }
 
-        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0) {
+        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0 && !victim.isLeader && !(victim.tags || []).includes('ImuneAControle')) {
             let chance = (victim.baseName === 'Morcego' || victim.name === 'Morcego') ? 1.0 : 0.3;
             if (Math.random() <= chance) {
                 victim.hp = victim.maxHp; victim.faction = killer.faction;
@@ -1513,6 +1513,8 @@ class Game {
     }
 
     calculateTameChance(tamer, wild) {
+        // Líderes e unidades imunes a controle nunca podem ser domados (#5)
+        if (wild.isLeader || (wild.tags || []).includes('ImuneAControle')) return 0;
         if (wild.tameImmuneTurn === this.turnCount) return 0; // Trava do Laço do Predador
         let cC = 1.1 - (wild.hp / wild.maxHp);
         if (wild.isBoss) cC -= 0.35;
@@ -1544,6 +1546,13 @@ class Game {
     }
 
     async attemptTame(tamer, wild) {
+        // Alvo inválido: Líder ou imune a controle não pode ser domado (#5).
+        // Retorna sem consumir a ação do domador.
+        if (wild.isLeader || (wild.tags || []).includes('ImuneAControle')) {
+            if (typeof showPopup === 'function') showPopup("Imune!", wild, '#7f8c8d');
+            if (typeof addLog === 'function') addLog(`✗ ${wild.name} é imune a controle e não pode ser domado.`, '#777');
+            return false;
+        }
         if (tamer.status === 'silenced') {
             if (typeof showPopup === 'function') showPopup("Silenciado!", tamer, '#7f8c8d');
             return false;
@@ -1732,7 +1741,7 @@ class Game {
         }
 
         // Lógica do Vampiro (Doma Feras da Natureza ao abater)
-        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0) {
+        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0 && !victim.isLeader && !(victim.tags || []).includes('ImuneAControle')) {
             let chance = (victim.baseName === 'Morcego' || victim.name === 'Morcego') ? 1.0 : 0.3;
             if (Math.random() <= chance) {
                 victim.hp = victim.maxHp;
