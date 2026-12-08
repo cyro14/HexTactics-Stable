@@ -4092,6 +4092,45 @@ function generateRouteMap() {
         });
     }
 
+    // 4. Trava de segurança (#8): todo caminho válido até o chefe precisa
+    // passar por um número mínimo de nós de combate antes do Boss.
+    // Se algum caminho ficar abaixo do mínimo, o nó não-combate mais
+    // próximo do chefe nesse caminho é convertido em BATTLE e a checagem
+    // se repete, até todos os caminhos cumprirem o mínimo.
+    const COMBAT_TYPES = ['BATTLE', 'ELITE'];
+    const MIN_COMBATS_BEFORE_BOSS = 3;
+    const nodeById = {};
+    map.flat().forEach(n => { nodeById[n.id] = n; });
+    const predecessors = {};
+    map.flat().forEach(n => { predecessors[n.id] = []; });
+    map.flat().forEach(n => n.next.forEach(nextId => predecessors[nextId].push(n.id)));
+    const bossNode = map[numFloors - 1][0];
+    const minCombatsTo = () => {
+        const dist = {};
+        map.forEach(floor => floor.forEach(n => {
+            const own = COMBAT_TYPES.includes(n.type) ? 1 : 0;
+            dist[n.id] = predecessors[n.id].length === 0
+                ? own
+                : own + Math.min(...predecessors[n.id].map(id => dist[id]));
+        }));
+        return dist;
+    };
+    for (let guard = 0; guard < 20; guard++) {
+        const dist = minCombatsTo();
+        if (dist[bossNode.id] >= MIN_COMBATS_BEFORE_BOSS) break;
+        // Reconstrói um caminho com o mínimo de combates até o chefe
+        const path = [bossNode];
+        let cursor = bossNode;
+        while (predecessors[cursor.id].length > 0) {
+            const predId = predecessors[cursor.id].reduce((a, b) => dist[a] <= dist[b] ? a : b);
+            cursor = nodeById[predId];
+            path.unshift(cursor);
+        }
+        const convertible = [...path].reverse().find(n => n !== bossNode && !COMBAT_TYPES.includes(n.type));
+        if (!convertible) break;
+        convertible.type = 'BATTLE';
+    }
+
     game.routeMap = map;
     game.currentFloor = -1;
 }
