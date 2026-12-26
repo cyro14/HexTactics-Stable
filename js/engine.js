@@ -1410,7 +1410,7 @@ class Game {
                 if (a.abilities.includes('burn')) { d.hp -= 10; if (typeof showPopup === 'function') showPopup("-10", d, '#e67e22'); if (d.hp <= 0) this.handleDeath(d, a); }
             }
 
-            if (a.abilities.includes('swift')) { if (typeof showPopup === 'function') showPopup("Rápido!", a, '#f1c40f'); if (d.hp <= 0) { if (a.faction === 1) a.addXp(d.isBoss ? 100 : 30); this.handleDeath(d, a); this.checkWin(); } } else if (d.hp > 0) { await this.processRevide(a, d); } else { if (a.faction === 1) a.addXp(d.isBoss ? 100 : 30); this.handleDeath(d, a); this.checkWin(); }
+            if (a.abilities.includes('swift')) { if (typeof showPopup === 'function') showPopup("Rápido!", a, '#f1c40f'); if (d.hp <= 0) { this.handleDeath(d, a); this.checkWin(); } } else if (d.hp > 0) { await this.processRevide(a, d); } else { this.handleDeath(d, a); this.checkWin(); }
 
             if (a.hp > 0 && a.tags.includes('MYSTIC') && sysA['MYSTIC'] >= 2 && Math.random() < 0.30) { a.hasAttacked = false; a.mp = a.maxMp; if (typeof showPopup === 'function') showPopup("Ação Extra!", a, '#9b59b6'); if (a.faction === 1) this.selectedUnit = a; }
 
@@ -1419,35 +1419,53 @@ class Game {
     }
 
     handleDeath(victim, killer = null) {
+        // Guarda contra processar a MESMA morte duas vezes (ex.: burn em
+        // executeCombat chamava handleDeath e o fluxo caia de novo no else).
+        // Sem isso, XP, ouro, +1 ATK do Anubis e drops eram concedidos em dobro.
+        if (!victim || victim._deathProcessed) return;
         if (killer && killer.baseName === 'Anubis') {
             killer.atk += 1;
             if (typeof showPopup === 'function') showPopup("+1 ATK Perm.", killer, '#8e44ad');
         }
-        if (killer && killer._isExecuting) {
+        if (killer && killer._isExecuting) { // Reset do Carrasco
             killer.hasAttacked = false; killer.mp = killer.maxMp;
             if (typeof showPopup === 'function') showPopup("Turno Extra!", killer, '#c0392b');
         }
-
         if (typeof showPopup === 'function') showPopup("Eliminado!", victim, '#e74c3c');
         if (victim.faction === 1 && !victim.isLeader) { this.lastDeadAlly = new Unit({ ...victim }); }
 
+        // XP DE ABATE: concedido UMA UNICA VEZ, so aqui. Os chamadores
+        // (executeCombat, processRevide) nao concedem mais XP de abate.
         if (killer && killer.faction === 1 && victim.faction !== 1) {
             killer.addXp(victim.isBoss ? 100 : 30); let arts = typeof getActiveArtifacts === 'function' ? getActiveArtifacts() : [];
 
-            // INSÍGNIA DO BANDIDO
+            // INSIGNIA DO BANDIDO
             if (arts.includes('art_bandit_badge')) {
                 this.gold += 2;
                 if (typeof showPopup === 'function') showPopup("+2", killer, 'var(--gold-light)');
             }
         }
 
-        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0) {
+        // Lógica do Necromante (Doma Feras da Natureza ao abater)
+        if (killer && killer.name === 'Necromante' && killer.isLeader && victim.faction !== killer.faction && !victim.isLeader) {
+            victim.hp = Math.floor(victim.maxHp * 0.5); victim.faction = killer.faction; if (!victim.tags.includes('UMBRAL')) victim.tags.push('UMBRAL'); victim.alerted = false; let maxL = (typeof getActiveArtifacts === 'function' && getActiveArtifacts().includes('art_crown')) ? (this.leaderData.limit + 1) : (this.leaderData.limit || 6); let currTeam = this.units.filter(u => u.faction === killer.faction && !u.isLeader).length;
+            if (killer.faction === 1 && currTeam >= maxL) { this.units = this.units.filter(u => u !== victim); rosterMemory.push(victim); if (typeof addLog === 'function') addLog(`💀 ${killer.name} ergueu ${victim.name} (Box)!`, '#8e44ad'); } else { if (typeof addLog === 'function') addLog(`💀 ${killer.name} ergueu ${victim.name}!`, '#8e44ad'); if (typeof showPopup === 'function') showPopup("Sombrio!", victim, '#8e44ad'); }
+            if (victim.faction === 1) { if (typeof unlockInBestiary === 'function') unlockInBestiary(victim.name); const leader = this.units.find(u => u.isLeader && u.faction === 1); if (leader) { (victim.tags || []).forEach(t => { if (!leader.grimTags.includes(t)) { leader.grimTags.push(t); } }); } }
+            this.activeSynergies = this.getSynergies(killer.faction); return;
+        }
+
+        // Lógica do Vampiro (Doma Feras da Natureza ao abater)
+        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0 && !victim.isLeader && !(victim.tags || []).includes('ImuneAControle')) {
             let chance = (victim.baseName === 'Morcego' || victim.name === 'Morcego') ? 1.0 : 0.3;
             if (Math.random() <= chance) {
-                victim.hp = victim.maxHp; victim.faction = killer.faction;
+                victim.hp = victim.maxHp;
+                victim.faction = killer.faction;
                 if (!victim.tags.includes('STALKER')) victim.tags.push('STALKER');
-                victim.alerted = false; let maxL = (typeof getActiveArtifacts === 'function' && getActiveArtifacts().includes('art_crown')) ? (this.leaderData.limit + 1) : (this.leaderData.limit || 6);
+                victim.alerted = false;
+
+                let maxL = (typeof getActiveArtifacts === 'function' && getActiveArtifacts().includes('art_crown')) ? (this.leaderData.limit + 1) : (this.leaderData.limit || 6);
                 let currTeam = this.units.filter(u => u.faction === killer.faction && !u.isLeader).length;
+
                 if (killer.faction === 1 && currTeam >= maxL) {
                     this.units = this.units.filter(u => u !== victim); rosterMemory.push(victim);
                     if (typeof addLog === 'function') addLog(`🧛 ${killer.name} seduziu ${victim.name} (Box)!`, '#8e44ad');
@@ -1456,6 +1474,7 @@ class Game {
                     if (typeof showPopup === 'function') showPopup("Domado!", victim, '#8e44ad');
                     if (window.battleFX) battleFX.tame(victim);
                 }
+
                 if (victim.faction === 1) {
                     if (typeof unlockInBestiary === 'function') unlockInBestiary(victim.name);
                     const leader = this.units.find(u => u.isLeader && u.faction === 1);
@@ -1465,17 +1484,15 @@ class Game {
             }
         }
 
-        if (killer && killer.name === 'Necromante' && killer.isLeader && victim.faction !== killer.faction && !victim.isLeader) {
-            victim.hp = Math.floor(victim.maxHp * 0.5); victim.faction = killer.faction; if (!victim.tags.includes('UMBRAL')) victim.tags.push('UMBRAL'); victim.alerted = false; let maxL = (typeof getActiveArtifacts === 'function' && getActiveArtifacts().includes('art_crown')) ? (this.leaderData.limit + 1) : (this.leaderData.limit || 6); let currTeam = this.units.filter(u => u.faction === killer.faction && !u.isLeader).length;
-            if (killer.faction === 1 && currTeam >= maxL) { this.units = this.units.filter(u => u !== victim); rosterMemory.push(victim); if (typeof addLog === 'function') addLog(`💀 ${killer.name} ergueu ${victim.name} (Box)!`, '#8e44ad'); } else { if (typeof addLog === 'function') addLog(`💀 ${killer.name} ergueu ${victim.name}!`, '#8e44ad'); if (typeof showPopup === 'function') showPopup("Sombrio!", victim, '#8e44ad'); }
-            if (victim.faction === 1) { if (typeof unlockInBestiary === 'function') unlockInBestiary(victim.name); const leader = this.units.find(u => u.isLeader && u.faction === 1); if (leader) { (victim.tags || []).forEach(t => { if (!leader.grimTags.includes(t)) { leader.grimTags.push(t); } }); } }
-            this.activeSynergies = this.getSynergies(killer.faction); return;
-        }
-
         if (killer) { const kCol = killer.faction === 1 ? '#4a9edd' : '#c0392b'; if (typeof addLog === 'function') addLog(`☠ ${killer.name} eliminou ${victim.name}!`, kCol); if (victim.isLeader && victim.faction === 2 && killer.faction === 1) { this.gold += 10; if (typeof addLog === 'function') addLog(`💰 +10 Ouro da Vitória!`, 'var(--gold-light)'); if (typeof updateUI === 'function') updateUI(); } } else { if (typeof addLog === 'function') addLog(`☠ ${victim.name} foi eliminado.`, '#e74c3c'); }
         if (victim.faction !== 1 && killer && killer.faction === 1) { if (victim.name === "Mercenário Veterano") this.pendingDrop = 'legendary'; else if (victim.isBoss && this.currentRouteType === 'ELITE') this.pendingDrop = 'rare'; }
 
+        victim._deathProcessed = true;
         this.units = this.units.filter(u => u !== victim); if (this.selectedUnit === victim) this.selectedUnit = null; if (victim.faction === 1) this.activeSynergies = this.getSynergies(1);
+        // A morte de um lider precisa encerrar a partida mesmo quando
+        // nao veio de combate direto (Fenda de Lava, revide do Laco do
+        // Predador, veneno, fome do Vampiro, etc.).
+        this.checkWin();
     }
 
     async processRevide(a, d) {
@@ -1505,7 +1522,7 @@ class Game {
                 let pChance = d.abilities.includes('poison') ? 0.2 : 0; if (sysD['VENOM'] >= 2 && d.tags.includes('VENOM')) pChance = 1.0; if (Math.random() < pChance) { a.status = 'poison'; if (typeof showPopup === 'function') showPopup("Envenenado!", a, '#2ecc71'); }
                 if (d.abilities.includes('stun') && Math.random() < 0.2) { a.status = 'stun'; if (typeof showPopup === 'function') showPopup("Atordoado!", a, '#f39c12'); }
                 if (d.abilities.includes('bind')) { a.status = 'bind'; if (typeof showPopup === 'function') showPopup("Preso!", a, '#9b59b6'); }
-            } else { if (d.faction === 1) d.addXp(a.isBoss ? 100 : 30); this.handleDeath(a, d); }
+            } else { this.handleDeath(a, d); }
 
             if (a.abilities.includes('crystal_skin')) a.status = null; if (d.abilities.includes('crystal_skin')) d.status = null;
             if (renderer) renderer.draw(); this.checkWin();
@@ -1513,6 +1530,8 @@ class Game {
     }
 
     calculateTameChance(tamer, wild) {
+        // Líderes e unidades imunes a controle nunca podem ser domados (#5)
+        if (wild.isLeader || (wild.tags || []).includes('ImuneAControle')) return 0;
         if (wild.tameImmuneTurn === this.turnCount) return 0; // Trava do Laço do Predador
         let cC = 1.1 - (wild.hp / wild.maxHp);
         if (wild.isBoss) cC -= 0.35;
@@ -1544,6 +1563,13 @@ class Game {
     }
 
     async attemptTame(tamer, wild) {
+        // Alvo inválido: Líder ou imune a controle não pode ser domado (#5).
+        // Retorna sem consumir a ação do domador.
+        if (wild.isLeader || (wild.tags || []).includes('ImuneAControle')) {
+            if (typeof showPopup === 'function') showPopup("Imune!", wild, '#7f8c8d');
+            if (typeof addLog === 'function') addLog(`✗ ${wild.name} é imune a controle e não pode ser domado.`, '#777');
+            return false;
+        }
         if (tamer.status === 'silenced') {
             if (typeof showPopup === 'function') showPopup("Silenciado!", tamer, '#7f8c8d');
             return false;
@@ -1706,65 +1732,6 @@ class Game {
                 if (typeof sleep === 'function') await sleep(400);
             }
         }
-    }
-
-    handleDeath(victim, killer = null) {
-        if (killer && killer.baseName === 'Anubis') {
-            killer.atk += 1;
-            if (typeof showPopup === 'function') showPopup("+1 ATK Perm.", killer, '#8e44ad');
-        }
-        if (killer && killer._isExecuting) { // Reset do Carrasco
-            killer.hasAttacked = false; killer.mp = killer.maxMp;
-            if (typeof showPopup === 'function') showPopup("Turno Extra!", killer, '#c0392b');
-        }
-        if (typeof showPopup === 'function') showPopup("Eliminado!", victim, '#e74c3c');
-        if (victim.faction === 1 && !victim.isLeader) { this.lastDeadAlly = new Unit({ ...victim }); }
-
-        if (killer && killer.faction === 1 && victim.faction !== 1) { killer.addXp(victim.isBoss ? 100 : 30); let arts = typeof getActiveArtifacts === 'function' ? getActiveArtifacts() : []; }
-
-
-        // Lógica do Necromante (Doma Feras da Natureza ao abater)
-        if (killer && killer.name === 'Necromante' && killer.isLeader && victim.faction !== killer.faction && !victim.isLeader) {
-            victim.hp = Math.floor(victim.maxHp * 0.5); victim.faction = killer.faction; if (!victim.tags.includes('UMBRAL')) victim.tags.push('UMBRAL'); victim.alerted = false; let maxL = (typeof getActiveArtifacts === 'function' && getActiveArtifacts().includes('art_crown')) ? (this.leaderData.limit + 1) : (this.leaderData.limit || 6); let currTeam = this.units.filter(u => u.faction === killer.faction && !u.isLeader).length;
-            if (killer.faction === 1 && currTeam >= maxL) { this.units = this.units.filter(u => u !== victim); rosterMemory.push(victim); if (typeof addLog === 'function') addLog(`💀 ${killer.name} ergueu ${victim.name} (Box)!`, '#8e44ad'); } else { if (typeof addLog === 'function') addLog(`💀 ${killer.name} ergueu ${victim.name}!`, '#8e44ad'); if (typeof showPopup === 'function') showPopup("Sombrio!", victim, '#8e44ad'); }
-            if (victim.faction === 1) { if (typeof unlockInBestiary === 'function') unlockInBestiary(victim.name); const leader = this.units.find(u => u.isLeader && u.faction === 1); if (leader) { (victim.tags || []).forEach(t => { if (!leader.grimTags.includes(t)) { leader.grimTags.push(t); } }); } }
-            this.activeSynergies = this.getSynergies(killer.faction); return;
-        }
-
-        // Lógica do Vampiro (Doma Feras da Natureza ao abater)
-        if (killer && killer.name === 'Lord Vampiro' && killer.isLeader && victim.faction === 0) {
-            let chance = (victim.baseName === 'Morcego' || victim.name === 'Morcego') ? 1.0 : 0.3;
-            if (Math.random() <= chance) {
-                victim.hp = victim.maxHp;
-                victim.faction = killer.faction;
-                if (!victim.tags.includes('STALKER')) victim.tags.push('STALKER');
-                victim.alerted = false;
-
-                let maxL = (typeof getActiveArtifacts === 'function' && getActiveArtifacts().includes('art_crown')) ? (this.leaderData.limit + 1) : (this.leaderData.limit || 6);
-                let currTeam = this.units.filter(u => u.faction === killer.faction && !u.isLeader).length;
-
-                if (killer.faction === 1 && currTeam >= maxL) {
-                    this.units = this.units.filter(u => u !== victim); rosterMemory.push(victim);
-                    if (typeof addLog === 'function') addLog(`🧛 ${killer.name} seduziu ${victim.name} (Box)!`, '#8e44ad');
-                } else {
-                    if (typeof addLog === 'function') addLog(`🧛 ${killer.name} seduziu ${victim.name}!`, '#8e44ad');
-                    if (typeof showPopup === 'function') showPopup("Domado!", victim, '#8e44ad');
-                    if (window.battleFX) battleFX.tame(victim);
-                }
-
-                if (victim.faction === 1) {
-                    if (typeof unlockInBestiary === 'function') unlockInBestiary(victim.name);
-                    const leader = this.units.find(u => u.isLeader && u.faction === 1);
-                    if (leader) { (victim.tags || []).forEach(t => { if (!leader.grimTags.includes(t)) { leader.grimTags.push(t); } }); }
-                }
-                this.activeSynergies = this.getSynergies(killer.faction); return;
-            }
-        }
-
-        if (killer) { const kCol = killer.faction === 1 ? '#4a9edd' : '#c0392b'; if (typeof addLog === 'function') addLog(`☠ ${killer.name} eliminou ${victim.name}!`, kCol); if (victim.isLeader && victim.faction === 2 && killer.faction === 1) { this.gold += 10; if (typeof addLog === 'function') addLog(`💰 +10 Ouro da Vitória!`, 'var(--gold-light)'); if (typeof updateUI === 'function') updateUI(); } } else { if (typeof addLog === 'function') addLog(`☠ ${victim.name} foi eliminado.`, '#e74c3c'); }
-        if (victim.faction !== 1 && killer && killer.faction === 1) { if (victim.name === "Mercenário Veterano") this.pendingDrop = 'legendary'; else if (victim.isBoss && this.currentRouteType === 'ELITE') this.pendingDrop = 'rare'; }
-
-        this.units = this.units.filter(u => u !== victim); if (this.selectedUnit === victim) this.selectedUnit = null; if (victim.faction === 1) this.activeSynergies = this.getSynergies(1);
     }
 
     async startNextTurn() {

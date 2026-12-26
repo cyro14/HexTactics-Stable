@@ -1630,6 +1630,10 @@ $('btn-full-log')?.addEventListener('click', () => {
 // ==========================================
 const origHandleDeath = Game.prototype.handleDeath;
 Game.prototype.handleDeath = function(deadUnit, killerUnit) {
+    // Guarda contra processar a MESMA morte duas vezes (o wrapper de
+    // engine.js tambem tem a guarda; sem esta, os drops de materiais
+    // seriam concedidos em dobro no burn, que chama handleDeath 2x.
+    if (deadUnit && deadUnit._deathProcessed) return;
     if (deadUnit && deadUnit.faction !== 1) { // Se um inimigo morrer
         if (!this.resources) this.resources = {};
         
