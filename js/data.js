@@ -1825,81 +1825,148 @@ const LORE_DIALOGUES = {
 // data URL com fundo transparente.
 // ==========================================
 window.stripBgCache = {};
+window.stripBgPromises = {};
 
 window.stripBg = async function (src) {
     if (window.stripBgCache[src]) return window.stripBgCache[src];
+    if (window.stripBgPromises[src]) return window.stripBgPromises[src];
 
-    return new Promise((resolve) => {
+    const p = (async () => {
         const img = new Image();
-        img.onload = () => {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = img.naturalWidth;
-                canvas.height = img.naturalHeight;
-                const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                ctx.drawImage(img, 0, 0);
-                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                const data = imgData.data;
+        await new Promise((resolve) => {
+            img.onload = resolve;
+            img.onerror = resolve;
+            img.src = src;
+        });
+        if (!img.naturalWidth) return src;
+        try {
+            // Limita o trabalho a 512px (as artes são 1024px; na UI elas
+            // aparecem com no máximo ~200px, então não há perda visível e
+            // o flood-fill fica ~4x mais rápido no celular).
+            const MAX = 512;
+            const scale = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
 
-                // Verifica se já tem alfa suficiente
-                let transparentCount = 0;
-                let sampleSteps = 0;
-                for (let i = 3; i < data.length; i += 397) {
-                    sampleSteps++;
-                    if (data[i] < 240) transparentCount++;
-                }
-                const hasAlpha = (transparentCount / sampleSteps) > 0.02;
-
-                if (!hasAlpha) {
-                    // Flood-fill a partir das bordas (mesma lógica do engine.js)
-                    const w = canvas.width;
-                    const h = canvas.height;
-                    const bgR = data[0], bgG = data[1], bgB = data[2];
-                    const tol = 30;
-                    const visited = new Uint8Array(w * h);
-                    const queue = [];
-
-                    for (let x = 0; x < w; x++) {
-                        queue.push(x, 0);
-                        queue.push(x, h - 1);
-                    }
-                    for (let y = 1; y < h - 1; y++) {
-                        queue.push(0, y);
-                        queue.push(w - 1, y);
-                    }
-
-                    while (queue.length > 0) {
-                        const cy = queue.pop();
-                        const cx = queue.pop();
-                        const idx = cy * w + cx;
-                        if (visited[idx]) continue;
-                        visited[idx] = 1;
-
-                        const pIdx = idx * 4;
-                        const r = data[pIdx], g = data[pIdx + 1], b = data[pIdx + 2];
-                        if (Math.abs(r - bgR) <= tol && Math.abs(g - bgG) <= tol && Math.abs(b - bgB) <= tol) {
-                            data[pIdx + 3] = 0;
-                            if (cx > 0 && !visited[idx - 1]) queue.push(cx - 1, cy);
-                            if (cx < w - 1 && !visited[idx + 1]) queue.push(cx + 1, cy);
-                            if (cy > 0 && !visited[idx - w]) queue.push(cx, cy - 1);
-                            if (cy < h - 1 && !visited[idx + w]) queue.push(cx, cy + 1);
-                        }
-                    }
-                    ctx.putImageData(imgData, 0, 0);
-                }
-
-                const dataUrl = canvas.toDataURL('image/png');
-                window.stripBgCache[src] = dataUrl;
-                resolve(dataUrl);
-            } catch (e) {
-                console.warn('stripBg falhou para', src, e);
-                resolve(src);
+            // Verifica se já tem alfa suficiente — amostra SOMENTE o canal
+            // alfa (byte 3 de cada pixel). O passo antigo (397 bytes)
+            // amostrar R/G/B e marcava como "transparente" qualquer imagem
+            // com pixels escuros, então o flood-fill nunca rodava e o fundo
+            // branco ficava (bug que afetava todas as aquarelas).
+            let transparentCount = 0;
+            let sampleSteps = 0;
+            for (let i = 3; i < data.length; i += 4 * 397) {
+                sampleSteps++;
+                if (data[i] < 240) transparentCount++;
             }
-        };
-        img.onerror = () => resolve(src);
-        img.src = src;
-    });
+            const hasAlpha = (transparentCount / sampleSteps) > 0.02;
+
+            if (!hasAlpha) {
+                // Flood-fill a partir das bordas (mesma lógica do engine.js)
+                const w = canvas.width;
+                const h = canvas.height;
+                const bgR = data[0], bgG = data[1], bgB = data[2];
+                const tol = 30;
+                const visited = new Uint8Array(w * h);
+                const queue = [];
+
+                for (let x = 0; x < w; x++) {
+                    queue.push(x, 0);
+                    queue.push(x, h - 1);
+                }
+                for (let y = 1; y < h - 1; y++) {
+                    queue.push(0, y);
+                    queue.push(w - 1, y);
+                }
+
+                while (queue.length > 0) {
+                    const cy = queue.pop();
+                    const cx = queue.pop();
+                    const idx = cy * w + cx;
+                    if (visited[idx]) continue;
+                    visited[idx] = 1;
+
+                    const pIdx = idx * 4;
+                    const r = data[pIdx], g = data[pIdx + 1], b = data[pIdx + 2];
+                    if (Math.abs(r - bgR) <= tol && Math.abs(g - bgG) <= tol && Math.abs(b - bgB) <= tol) {
+                        data[pIdx + 3] = 0;
+                        if (cx > 0 && !visited[idx - 1]) queue.push(cx - 1, cy);
+                        if (cx < w - 1 && !visited[idx + 1]) queue.push(cx + 1, cy);
+                        if (cy > 0 && !visited[idx - w]) queue.push(cx, cy - 1);
+                        if (cy < h - 1 && !visited[idx + w]) queue.push(cx, cy + 1);
+                    }
+                }
+                ctx.putImageData(imgData, 0, 0);
+            }
+
+            const dataUrl = canvas.toDataURL('image/png');
+            window.stripBgCache[src] = dataUrl;
+            return dataUrl;
+        } catch (e) {
+            console.warn('stripBg falhou para', src, e);
+            return src;
+        }
+    })();
+    window.stripBgPromises[src] = p;
+    return p;
 };
+
+// ==========================================
+// AUTO-STRIP: toda <img> de aquarela que entra na página tem o fundo
+// removido sozinha (loja, lista de unidades, bestiário, retratos...).
+// Antes essas telas usavam o PNG cru com fundo branco, porque só a
+// batalha (engine.js) e 5 pontos da UI chamavam stripBg.
+// A imagem fica escondida até o fundo sair, para não piscar o quadrado
+// branco; se a remoção falhar, ela reaparece como antes.
+// ==========================================
+(function () {
+    if (typeof MutationObserver === 'undefined' || typeof document === 'undefined' || !document.documentElement) return;
+    const MARK = 'Novos Aquarela';
+    function isAquarela(img) {
+        try {
+            const s = img.currentSrc || img.src || '';
+            return decodeURIComponent(s).indexOf(MARK) !== -1;
+        } catch (e) { return false; }
+    }
+    function process(img) {
+        if (!img || !img.style || img.dataset.stripBgDone) return;
+        if (!isAquarela(img)) return;
+        img.dataset.stripBgDone = '1';
+        const origSrc = img.currentSrc || img.src;
+        const prevVisibility = img.style.visibility;
+        img.style.visibility = 'hidden';
+        window.stripBg(origSrc).then((fixed) => {
+            if (fixed && fixed !== origSrc) img.src = fixed;
+            img.style.visibility = prevVisibility || '';
+        }).catch(() => {
+            img.style.visibility = prevVisibility || '';
+        });
+    }
+    function scan(root) {
+        if (!root || !root.querySelectorAll) return;
+        const imgs = root.querySelectorAll('img');
+        for (let i = 0; i < imgs.length; i++) process(imgs[i]);
+        if (root.tagName === 'IMG') process(root);
+    }
+    scan(document);
+    const obs = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+            if (m.type === 'childList') {
+                m.addedNodes.forEach((n) => {
+                    if (n && n.nodeType === 1) scan(n);
+                });
+            } else if (m.type === 'attributes' && m.target && m.target.tagName === 'IMG') {
+                process(m.target);
+            }
+        }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+})();
 
 // ==========================================
 // MAPAS CUSTOMIZADOS (Vindos de arquivos externos)

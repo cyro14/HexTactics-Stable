@@ -3893,9 +3893,13 @@ class Renderer {
 
                             // PNG já transparente (fundo removido offline
                             // por tools/strip_backgrounds.py)? Confia no alfa.
+                            // Amostra SOMENTE o canal alfa (byte 3 de cada pixel):
+                            // o passo antigo (397 bytes) amostrar R/G/B e marcava
+                            // como "transparente" qualquer imagem com pixels escuros,
+                            // então o flood-fill nunca rodava e o fundo branco ficava.
                             let transparentCount = 0;
                             let sampleSteps = 0;
-                            for (let i = 3; i < data.length; i += 397) {
+                            for (let i = 3; i < data.length; i += 4 * 397) {
                                 sampleSteps++;
                                 if (data[i] < 240) transparentCount++;
                             }
