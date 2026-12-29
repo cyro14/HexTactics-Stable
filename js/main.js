@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // O loop de animação de tiles é iniciado automaticamente dentro de draw()
     // quando há terrenos animados no mapa atual.
     let isDragging = false, startX, startY, initOffX, initOffY;
-    let initialPinchDist = null, initialHexSize = null;
+    let initialPinchDist = null, initialHexSize = null, isPinching = false;
     let lastForecastTarget = null;
     let lastForecastAttacker = null;
     window.pendingAttackTarget = null; // Guarda o alvo do primeiro clique
@@ -797,9 +797,13 @@ window.openContinentMap = function() {
     $('gameCanvas').addEventListener('touchstart', e => {
         if (game.currentTurn !== FACTIONS.PLAYER.id || game.gameOver || game.isAnimating) return;
         if (e.touches.length === 2) {
+            isPinching = true;
+            isDragging = false;
+            startX = undefined;
+            startY = undefined;
             initialPinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
             initialHexSize = renderer.hexSize;
-        } else if (e.touches.length === 1) {
+        } else if (e.touches.length === 1 && !isPinching) {
             isDragging = false; startX = e.touches[0].clientX; startY = e.touches[0].clientY;
             initOffX = renderer.offsetX; initOffY = renderer.offsetY;
         }
@@ -811,7 +815,7 @@ window.openContinentMap = function() {
             const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
             renderer.hexSize = Math.max(20, Math.min(initialHexSize * (dist / initialPinchDist), 220));
             renderer.draw();
-        } else if (e.touches.length === 1 && startX !== undefined) {
+        } else if (!isPinching && e.touches.length === 1 && startX !== undefined) {
             const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
             if (Math.abs(dx) > 15 || Math.abs(dy) > 15) isDragging = true;
             if (isDragging) {
@@ -824,7 +828,17 @@ window.openContinentMap = function() {
     }, { passive: false });
 
     $('gameCanvas').addEventListener('touchend', e => {
-        if (e.touches.length === 0) initialPinchDist = null;
+        if (e.touches.length === 0) {
+            initialPinchDist = null;
+            if (isPinching) {
+                isPinching = false;
+                isDragging = false;
+                startX = undefined;
+                startY = undefined;
+                return;
+            }
+        }
+        if (isPinching) return;
 
         if (startX === undefined) return;
         let wasDragging = isDragging;
