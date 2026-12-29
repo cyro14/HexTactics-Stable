@@ -41,18 +41,21 @@
             <!-- Banner de Turno: REMOVIDO — o indicador oficial é o campo
                  fixo #turn-badge (ao lado da mana) na barra superior -->
 
-            <!-- Modal do Histórico Completo (Livre no meio da tela) -->
+            <!-- Dropdown compacto do Histórico de Batalha -->
             <div id="full-log-modal" class="battle-modal hidden">
                 <h3 class="battle-modal-title">
-                    <svg class="mm-ico" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-                        <path d="M9 7h7M9 11h7M9 15h5" />
-                    </svg>
-                    Histórico da Batalha</h3>
+                    <span class="log-modal-title-text">
+                        <svg class="mm-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                            <path d="M9 7h7M9 11h7M9 15h5" />
+                        </svg>
+                        Histórico
+                    </span>
+                    <button type="button" id="btn-close-log-modal" class="log-modal-close" aria-label="Fechar"
+                        onclick="document.getElementById('full-log-modal').classList.add('hidden')">×</button>
+                </h3>
                 <div id="full-log-content" class="battle-modal-body">
                 </div>
-                <button onclick="document.getElementById('full-log-modal').classList.add('hidden')" class="btn-danger"
-                    style="width: 100%; padding: 12px; font-weight: bold;">Fechar Histórico</button>
             </div>
 
             <!-- Log de Combate (Crônica lateral da batalha) - estilo Wesnoth -->

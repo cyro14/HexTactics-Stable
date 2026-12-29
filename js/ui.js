@@ -4508,11 +4508,25 @@ window.preloadBattleAssets = function () {
     window.setBattleLoadingProgress(0, total);
     return Promise.all(list.map(src => new Promise(res => {
         const img = new Image();
-        const done = () => { loaded++; window.setBattleLoadingProgress(loaded, total); res(); };
-        img.onload = done;
-        img.onerror = done;
+        const finish = () => {
+            loaded++;
+            window.setBattleLoadingProgress(loaded, total);
+            res();
+        };
+        img.onload = () => {
+            if (typeof img.decode === 'function') {
+                img.decode().then(finish, finish);
+            } else {
+                finish();
+            }
+        };
+        img.onerror = finish;
         img.src = src;
-    })));
+    }))).then(() => {
+        if (typeof renderer !== 'undefined' && renderer && typeof renderer.draw === 'function') {
+            renderer.draw();
+        }
+    });
 };
 
 window.queueRestOfBattleFrames = function () {

@@ -3906,7 +3906,7 @@ class Renderer {
                                 let w = tempCanvas.width;
                                 let h = tempCanvas.height;
                                 let bgR = data[0], bgG = data[1], bgB = data[2];
-                                let tol = 30;
+                                let tol = (bgR > 220 && bgG > 220 && bgB > 220) ? 48 : 30;
                                 let visited = new Uint8Array(w * h);
                                 let queue = [];
 
